@@ -4,12 +4,12 @@ import { parseRow } from '@/lib/stage';
 import { STAGE_VIDEOS, STAGE_VIDEO_KEYS, stageVideo, stageVideoUrl } from '@/lib/stage-videos';
 
 describe('stage videos', () => {
-  it('lists the six loops with unique keys and files', () => {
-    expect(STAGE_VIDEO_KEYS).toEqual(['welcome', 'synthwave_sunset', 'retro_tv', 'neon_city', 'sunset', 'candid_cam']);
-    expect(new Set(STAGE_VIDEOS.map((v) => v.file)).size).toBe(6);
+  it('lists the eight loops with unique keys and files', () => {
+    expect(STAGE_VIDEO_KEYS).toEqual(['welcome', 'synthwave_sunset', 'retro_tv', 'neon_city', 'sunset', 'candid_cam', 'bod_elle', 'bod_made']);
+    expect(new Set(STAGE_VIDEOS.map((v) => v.file)).size).toBe(8);
   });
   it('matches the keys the database accepts', () => {
-    const sql = readFileSync('supabase/migrations/20261126000021_stage_video_more.sql', 'utf8');
+    const sql = readFileSync('supabase/migrations/20261130000022_stage_video_bod.sql', 'utf8');
     const list = sql.match(/p_key not in \(([^)]*)\)/)?.[1] ?? '';
     expect(list.split(',').map((s) => s.trim().replace(/'/g, ''))).toEqual(STAGE_VIDEO_KEYS);
   });
@@ -20,6 +20,7 @@ describe('stage videos', () => {
   it('finds a loop by key and ignores unknown keys', () => {
     expect(stageVideo('retro_tv')?.label).toBe('Retro TV');
     expect(stageVideo('candid_cam')?.file).toBe('nf26-candid-cam.mp4');
+    expect(stageVideo('bod_made')?.label).toBe('BOD — Made Bagia Arsana');
     expect(stageVideo('karaoke')).toBeUndefined();
     expect(stageVideo(undefined)).toBeUndefined();
   });
