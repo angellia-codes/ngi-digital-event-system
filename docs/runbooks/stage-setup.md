@@ -40,9 +40,9 @@ Used at Rehearsal 2 (at the venue) and on 8 December. About 15 minutes.
 
 ## Stage videos (background loops)
 
-Six silent loops can play on the stage display: Welcome, Synthwave Sunset, Retro TV, Neon City, Sunset and Candid Cam. They are controlled from **Admin → Stage videos** only.
+Eight silent loops can play on the stage display: Welcome, Synthwave Sunset, Retro TV, Neon City, Sunset, Candid Cam, and the two BOD speech backgrounds (Elle Georgiou, Made Bagia Arsana). They are controlled from **Admin → Stage videos** only.
 
-**Once, before Rehearsal 1:** upload the six MP4s in the Supabase dashboard → Storage → bucket `stage-videos`, with exactly these names:
+**Once, before Rehearsal 1:** upload the eight MP4s in the Supabase dashboard → Storage → bucket `stage-videos`, with exactly these names:
 
 | Loop | File name |
 | :---- | :---- |
@@ -52,12 +52,14 @@ Six silent loops can play on the stage display: Welcome, Synthwave Sunset, Retro
 | Neon City | `nf26-neoncity.mp4` |
 | Sunset | `nf26-sunset.mp4` |
 | Candid Cam | `nf26-candid-cam.mp4` |
+| BOD — Elle Georgiou | `nf26-bod-elle-georgiou.mp4` |
+| BOD — Made Bagia Arsana | `nf26-bod-made-bagia-arsana.mp4` |
 
-Each file must be under 50 MB. To replace a file, upload under the same name, then on the projector laptop click **Videos 6/6 ready** (bottom-left; move the mouse) to download them again.
+Each file must be under 50 MB. To replace a file, upload under the same name, then on the projector laptop click **Videos 8/8 ready** (bottom-left; move the mouse) to download them again.
 
 **On the day:**
 
-1. Open the stage link at least 10 minutes early on the event connection (hotspot or cable). The laptop downloads all six loops in the background. Move the mouse: the button bottom-left must say **Videos 6/6 ready** before doors open. After that the loops play from the laptop itself, even if the internet drops.
+1. Open the stage link at least 10 minutes early on the event connection (hotspot or cable). The laptop downloads all eight loops in the background. Move the mouse: the button bottom-left must say **Videos 8/8 ready** before doors open. After that the loops play from the laptop itself, even if the internet drops.
 2. Admin → Stage videos → **▶ Play** on a loop. It appears within a second or two and repeats until you stop it. Tap another loop's Play to switch straight to it.
 3. **■ Stop video** returns the screen to the draw board.
 4. When the MC taps SHOW PRIZE, the draw takes the screen automatically. Play is refused while a number is waiting for the MC's confirmation.

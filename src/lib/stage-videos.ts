@@ -1,6 +1,6 @@
 /**
  * The background loops the admin can put on the stage display. The keys must match `set_stage_video` in
- * `supabase/migrations/20261126000021_stage_video_more.sql` (the latest definition). The files live in the public Supabase Storage bucket
+ * `supabase/migrations/20261130000022_stage_video_bod.sql` (the latest definition). The files live in the public Supabase Storage bucket
  * `stage-videos` under exactly these names (silent H.264 MP4s, no audio track).
  */
 export const STAGE_VIDEO_BUCKET = 'stage-videos';
@@ -12,6 +12,8 @@ export const STAGE_VIDEOS = [
   { key: 'neon_city', label: 'Neon City', file: 'nf26-neoncity.mp4' },
   { key: 'sunset', label: 'Sunset', file: 'nf26-sunset.mp4' },
   { key: 'candid_cam', label: 'Candid Cam', file: 'nf26-candid-cam.mp4' },
+  { key: 'bod_elle', label: 'BOD — Elle Georgiou', file: 'nf26-bod-elle-georgiou.mp4' },
+  { key: 'bod_made', label: 'BOD — Made Bagia Arsana', file: 'nf26-bod-made-bagia-arsana.mp4' },
 ] as const;
 
 export type StageVideoKey = (typeof STAGE_VIDEOS)[number]['key'];
