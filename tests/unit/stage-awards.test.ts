@@ -27,7 +27,7 @@ describe('stage awards', () => {
     expect(awardButton({ award: 'beoty', revealed: true })).toMatchObject({ label: 'closing', key: 'closing', reveal: false });
     expect(awardButton({ award: 'closing', revealed: false })).toBeNull();
   });
-  it.skip('matches the keys the database accepts', () => {
+  it('matches the keys the database accepts', () => {
     const sql = readFileSync('supabase/migrations/20261201000023_awards_stage.sql', 'utf8');
     const list = sql.match(/v_steps text\[\] := array\[([^\]]*)\]/)?.[1] ?? '';
     expect(list.split(',').map((s) => s.trim().replace(/'/g, ''))).toEqual([...STEP_KEYS]);
