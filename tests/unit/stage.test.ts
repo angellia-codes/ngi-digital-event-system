@@ -110,3 +110,13 @@ describe('bannerText', () => {
   it('uses only the name when there is no tier', () => expect(bannerText({ ...prize, tier: null })).toBe('SMART TV'));
   it('is empty without a prize', () => expect(bannerText(undefined)).toBe(''));
 });
+
+describe('parseRow: award phase', () => {
+  it('accepts an award row and passes the payload through', () => {
+    const payload = { award: 'mvp', revealed: false, image_key: 'mvp-title', image: 'mvp-title-x.png' };
+    const r = parseRow({ rev: 1, phase: 'award', payload, options: {} });
+    expect(r?.phase).toBe('award');
+    expect(r?.payload).toEqual(payload);
+    expect(r?.payload.image).toBe('mvp-title-x.png');
+  });
+});
