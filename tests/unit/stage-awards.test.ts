@@ -27,6 +27,10 @@ describe('stage awards', () => {
     expect(awardButton({ award: 'beoty', revealed: true })).toMatchObject({ label: 'closing', key: 'closing', reveal: false });
     expect(awardButton({ award: 'closing', revealed: false })).toBeNull();
   });
+  it('returns no button for a garbage step from the database', () => {
+    expect(awardButton({ award: 'bogus' as never, revealed: false })).toBeNull();
+    expect(awardButton({ award: '' as never, revealed: true })).toBeNull();
+  });
   it('matches the keys the database accepts', () => {
     const sql = readFileSync('supabase/migrations/20261201000023_awards_stage.sql', 'utf8');
     const list = sql.match(/v_steps text\[\] := array\[([^\]]*)\]/)?.[1] ?? '';

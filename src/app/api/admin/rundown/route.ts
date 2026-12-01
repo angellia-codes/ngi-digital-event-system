@@ -12,7 +12,7 @@ const schema = z.object({
   sort_order: z.number().int().min(0).max(100_000).optional(),
   pic: z.string().max(80).nullable().optional(),
   script: z.string().max(4000).nullable().optional(),
-  kind: z.enum(['normal', 'door_prize']).optional(),
+  kind: z.enum(['normal', 'door_prize', 'awards']).optional(),
   prize_ids: z.array(z.string().uuid()).max(200).optional(),
 });
 

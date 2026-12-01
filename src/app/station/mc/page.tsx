@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { AwardsTab } from '@/components/mc/AwardsTab';
 import { DrawTab } from '@/components/mc/DrawTab';
 import { McHeader } from '@/components/mc/McHeader';
 import { PaxTab } from '@/components/mc/PaxTab';
@@ -14,12 +15,13 @@ import { useStation } from '@/lib/use-station';
 import '@/styles/operator.css';
 import '@/styles/mc.css';
 
-type Tab = 'rundown' | 'vip' | 'pax' | 'draw';
+type Tab = 'rundown' | 'vip' | 'pax' | 'draw' | 'awards';
 const TABS: { id: Tab; label: StringKey }[] = [
   { id: 'rundown', label: 'mc.tab_rundown' },
   { id: 'vip', label: 'mc.tab_vip' },
   { id: 'pax', label: 'mc.tab_pax' },
   { id: 'draw', label: 'mc.tab_draw' },
+  { id: 'awards', label: 'mc.tab_awards' },
 ];
 
 /**
@@ -38,7 +40,7 @@ export default function McStation() {
     return () => clearInterval(id);
   }, []);
 
-  // When a door-prize segment becomes current (on this device or another), jump to the Draw tab once.
+  // When a door-prize or awards segment becomes current (on this device or another), jump to its tab once.
   const seen = useRef<string | null>(null);
   const cur = state ? currentSegment(state) : null;
   useEffect(() => {
@@ -46,6 +48,7 @@ export default function McStation() {
     if (id === seen.current) return;
     seen.current = id;
     if (cur?.kind === 'door_prize') setTab('draw');
+    else if (cur?.kind === 'awards') setTab('awards');
   }, [cur?.id, cur?.kind]);
 
   if (!me) return null;
@@ -57,6 +60,7 @@ export default function McStation() {
         <div hidden={tab !== 'vip'}><VipTab /></div>
         <div hidden={tab !== 'pax'}><PaxTab /></div>
         <div hidden={tab !== 'draw'}><DrawTab state={state} /></div>
+        <div hidden={tab !== 'awards'}><AwardsTab /></div>
       </div>
       <nav className="mc-tabs" aria-label="MC">
         {TABS.map((x) => (

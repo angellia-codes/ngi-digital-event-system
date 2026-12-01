@@ -36,6 +36,16 @@ describe('segments', () => {
   });
 });
 
+describe('awards segment', () => {
+  it('accepts kind awards as the current segment', () => {
+    const s = state({ current_segment_id: 'aw', segments: [seg('aw', { kind: 'awards', started_at: 'z' })] });
+    const cur = currentSegment(s);
+    expect(cur?.kind).toBe('awards');
+    const k: 'normal' | 'door_prize' | 'awards' | undefined = cur?.kind;
+    expect(k).toBe('awards');
+  });
+});
+
 describe('timing', () => {
   it('works out drift in whole minutes', () => {
     expect(driftMinutes('2026-12-08T09:00:00Z', '2026-12-08T09:07:20Z')).toBe(7);

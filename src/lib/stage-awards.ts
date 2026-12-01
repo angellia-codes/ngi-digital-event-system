@@ -48,6 +48,7 @@ export function awardButton(
   s: AwardStage | null,
 ): { label: 'start' | 'show' | 'reveal' | 'next' | 'closing'; key: StepKey; reveal: boolean; award?: AwardKey } | null {
   if (!s) return { label: 'start', key: 'standby', reveal: false };
+  if (!isStepKey(s.award)) return null; // stage data comes from the database at runtime: never guess a step
   if (s.award === 'closing') return null;
   if (isAwardKey(s.award) && !s.revealed) return { label: 'reveal', key: s.award, reveal: true, award: s.award };
   const nextKey = STEP_KEYS[STEP_KEYS.indexOf(s.award) + 1];
