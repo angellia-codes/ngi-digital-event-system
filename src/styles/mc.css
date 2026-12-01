@@ -58,8 +58,8 @@
 .mc-prize__winners { margin-top: 2px; font-size: 14px; color: var(--nf-text-soft); }
 
 /* Bottom tab bar */
-.mc-tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--nf-black); border-top: 2px solid var(--nf-gold); z-index: 3; }
-.mc-tabs__item { min-height: 64px; background: none; border: 0; color: var(--nf-gold); font-family: var(--nf-font-label); font-weight: 600; font-size: 14px; letter-spacing: .14em; }
+.mc-tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--nf-black); border-top: 2px solid var(--nf-gold); z-index: 3; }
+.mc-tabs__item { min-height: 64px; min-width: 0; padding: 0 2px; background: none; border: 0; color: var(--nf-gold); font-family: var(--nf-font-label); font-weight: 600; font-size: 12px; letter-spacing: .06em; }
 .mc-tabs__item[aria-pressed='true'] { background: var(--nf-gold); color: var(--nf-black); }
 
 /* Awards */
