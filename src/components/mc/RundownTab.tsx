@@ -17,6 +17,7 @@ function Row({ seg, status, open, onToggle }: { seg: Segment; status: string; op
         <span className="mc-seg__title">
           {seg.title}
           {seg.kind === 'door_prize' && <span className="mc-badge">{t('mc.door_prize')}</span>}
+          {seg.kind === 'awards' && <span className="mc-badge">{t('mc.awards')}</span>}
         </span>
         <span className="mc-seg__dur">{seg.duration_min}&apos;</span>
       </button>

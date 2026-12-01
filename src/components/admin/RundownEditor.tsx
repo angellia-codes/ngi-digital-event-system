@@ -145,7 +145,7 @@ export function RundownEditor() {
                 <tr key={s.id}>
                   <td>{s.sort_order}</td>
                   <td>{formatTimeWita(s.planned_start)}</td>
-                  <td><b>{s.title}</b>{s.kind === 'door_prize' && <> <span className="adm-badge adm-badge--gold">door prize</span></>}</td>
+                  <td><b>{s.title}</b>{s.kind === 'door_prize' && <> <span className="adm-badge adm-badge--gold">door prize</span></>}{s.kind === 'awards' && <> <span className="adm-badge adm-badge--pink">awards</span></>}</td>
                   <td>{s.duration_min}</td>
                   <td>{s.pic ?? ''}</td>
                   <td>{s.prizes.map((p) => p.name).join(', ')}</td>
