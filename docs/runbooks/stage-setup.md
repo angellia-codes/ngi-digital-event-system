@@ -65,3 +65,41 @@ Each file must be under 50 MB. To replace a file, upload under the same name, th
 4. When the MC taps SHOW PRIZE, the draw takes the screen automatically. Play is refused while a number is waiting for the MC's confirmation.
 
 A loop always fills as much of the screen as it can without cropping. Loops made for the LED wall (1520 × 640) fill the wall edge to edge; on a 16:9 projector they show with black bars above and below.
+
+## Awards images
+
+The Nourish Awards show on the stage display as 15 images. They are made in Canva, exported as PNG, and uploaded on **Admin → Awards**. The stage laptop downloads them like the videos, so they play even if the internet drops.
+
+**Once, before Rehearsal 1:** export every page as **PNG at 1520 × 640** and upload it on `/admin/awards` in its slot.
+
+| Image | Canva file | Page |
+| :---- | :---- | :---- |
+| Awards title | Deck "Nourish Awards 2026" | 10 |
+| MVP of Department, winners | Deck "Nourish Awards 2026" | 3 |
+| Social Butterfly, winners | Deck "Nourish Awards 2026" | 4 |
+| Nourish Heart, winners | Deck "Nourish Awards 2026" | 5 |
+| Unsung Hero, winners | Deck "Nourish Awards 2026" | 6 |
+| Breakthrough, winners | Deck "Nourish Awards 2026" | 7 |
+| Google Review, winners | Deck "Nourish Awards 2026" | 8 |
+| Best Employee of the Year, winners | Deck "Nourish Awards 2026" | 9 |
+| MVP of Department, title | Design "Nourish Awards 2026 — Stage titles (do not present)" | 1 |
+| Social Butterfly, title | same design | 2 |
+| Nourish Heart, title | same design | 3 |
+| Unsung Hero, title | same design | 4 |
+| Breakthrough, title | same design | 5 |
+| Google Review, title | same design | 6 |
+| Best Employee of the Year, title | same design | 7 |
+
+Deck pages 1 and 2 are not used.
+
+**To change a name or photo:** fix it in Canva, export that page again, then **Replace** on Admin, Awards. The stage swaps by itself, even if that page is on screen.
+
+**MC notes:** type the words the MC says for each award on Admin, Awards. They show on the MC phone, Awards tab.
+
+**On the day:**
+
+1. With the stage link open on the event connection, move the mouse. The counter bottom-left must say **Awards 15/15** (next to **Videos 8/8 ready**) before doors open. If it says less, click it to download again.
+2. Admin, Awards has the same stage controls as the MC phone: **MULAI AWARDS**, **TAMPILKAN**, **REVEAL**, **BERIKUTNYA**, **CLOSING**, **CLEAR STAGE**.
+3. A live door-prize draw blocks the award buttons until it is finished.
+4. Images fill the screen without cropping. On the LED wall (1520 × 640) they fill it edge to edge; on a 16:9 screen they show with black bars above and below.
+5. **Backup:** keep the Canva deck "Nourish Awards 2026" (or its PowerPoint export) on a spare laptop. If the stage laptop or the connection fails, the LED vendor switches the wall to it.
