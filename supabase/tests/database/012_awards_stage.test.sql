@@ -1,7 +1,7 @@
 -- pgTAP: the Nourish Awards on the stage display (set_stage_award, set_award_image, set_award_note, award_state).
 -- Run with `supabase test db`.
 begin;
-select plan(75);
+select plan(81);
 
 insert into public.events (id, name, event_date, mode, doors_at)
 values ('00000000-0000-0000-0000-0000000000ed', 'T', '2026-12-08', 'rehearsal', now() + interval '30 days');
@@ -88,6 +88,28 @@ select is(public.set_stage_award('00000000-0000-0000-0000-0000000000ed', 'nouris
 select is((select payload from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ed'),
           '{"award":"nourish_heart","revealed":false,"image_key":"awards-title","image":"awards-title-aaaa1111.png"}'::jsonb,
           'missing award title falls back to the awards title');
+select is(public.award_state('00000000-0000-0000-0000-0000000000ed') -> 'stage', '{"award":"nourish_heart","revealed":false}'::jsonb,
+          'award_state reports the award on screen');
+
+-- uploading the title of the award on screen replaces the awards-title fallback live; nothing else touches the stage
+insert into saved select 'rev2', rev from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ed';
+select is(public.set_award_image('00000000-0000-0000-0000-0000000000ed', 'nourish_heart-title', 'nh-title.png', 'admin') ->> 'status', 'OK', 'title uploaded');
+select is((select payload from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ed'),
+          '{"award":"nourish_heart","revealed":false,"image_key":"nourish_heart-title","image":"nh-title.png"}'::jsonb,
+          'the fallback gives way to the new title');
+select ok((select rev from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ed') > (select v from saved where k = 'rev2'),
+          'rev bumped by the title swap');
+update saved set v = (select rev from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ed') where k = 'rev2';
+-- the winner image (a leak) and another award's title leave the stage alone
+select public.set_award_image('00000000-0000-0000-0000-0000000000ed', 'nourish_heart-winner', 'nh-winner.png', 'admin');
+select public.set_award_image('00000000-0000-0000-0000-0000000000ed', 'social_butterfly-title', 'sb-title.png', 'admin');
+select is((select payload from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ed'),
+          '{"award":"nourish_heart","revealed":false,"image_key":"nourish_heart-title","image":"nh-title.png"}'::jsonb,
+          'a winner image or another award title never reaches the stage');
+select is((select rev from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ed'), (select v from saved where k = 'rev2'),
+          'and rev stays');
+delete from public.stage_award_images
+ where event_id = '00000000-0000-0000-0000-0000000000ed' and image_key in ('nourish_heart-title', 'nourish_heart-winner', 'social_butterfly-title');
 
 -- invalid requests
 select is(public.set_stage_award('00000000-0000-0000-0000-0000000000ed', 'standby', true, '{"award":"nourish_heart","revealed":false}', 'mc') ->> 'status',

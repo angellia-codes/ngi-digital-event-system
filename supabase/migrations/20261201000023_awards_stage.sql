@@ -265,7 +265,8 @@ begin
 end $$;
 
 -- Stores the object now holding one of the 15 images and returns the one it replaced (the caller deletes it from Storage).
--- If that image is on screen, the stage switches to the new object straight away.
+-- If that image is on screen, the stage switches to the new object straight away; so does an award's title that was
+-- standing in as the awards title while it had no image of its own.
 create function public.set_award_image(p_event uuid, p_image_key text, p_object text, p_actor text) returns jsonb
 language plpgsql security definer set search_path = public, extensions
 as $$
@@ -291,6 +292,15 @@ begin
   select phase, payload into v_phase, v_payload from public.stage_state where event_id = p_event;
   if v_phase = 'award' and v_payload ->> 'image_key' = p_image_key then
     perform public.stage_write(p_event, 'award', v_payload || jsonb_build_object('image', p_object));
+  elsif v_phase = 'award'
+        and p_image_key <> 'awards-title'
+        and p_image_key ~ '-title$'
+        and v_payload ->> 'award' = regexp_replace(p_image_key, '-title$', '')
+        and v_payload -> 'revealed' = 'false'::jsonb
+        and v_payload ->> 'image_key' = 'awards-title' then
+    -- The award's title was missing when it came on screen and the awards title stood in: swap in the real title.
+    -- Title keys only, so a winner image can never reach the public payload this way.
+    perform public.stage_write(p_event, 'award', v_payload || jsonb_build_object('image_key', p_image_key, 'image', p_object));
   end if;
   perform public.audit(p_event, public.actor_type_of(p_actor), p_actor, 'award_image', 'stage_award_image', p_image_key,
                        jsonb_build_object('image_key', p_image_key, 'object', p_object));
