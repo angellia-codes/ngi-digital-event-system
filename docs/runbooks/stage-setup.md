@@ -92,6 +92,8 @@ The Nourish Awards show on the stage display as 15 images. They are made in Canv
 
 Deck pages 1 and 2 are not used.
 
+**Upload limits:** PNG or JPEG, LED shape 1520 × 640, at most 4 MB per image. If an export is over 4 MB, export that page again as JPEG and upload that.
+
 **To change a name or photo:** fix it in Canva, export that page again, then **Replace** on Admin, Awards. The stage swaps by itself, even if that page is on screen.
 
 **MC notes:** type the words the MC says for each award on Admin, Awards. They show on the MC phone, Awards tab.
@@ -99,7 +101,7 @@ Deck pages 1 and 2 are not used.
 **On the day:**
 
 1. With the stage link open on the event connection, move the mouse. The counter bottom-left must say **Awards 15/15** (next to **Videos 8/8 ready**) before doors open. If it says less, click it to download again.
-2. Admin, Awards has the same stage controls as the MC phone: **MULAI AWARDS**, **TAMPILKAN**, **REVEAL**, **BERIKUTNYA**, **CLOSING**, **CLEAR STAGE**.
+2. Admin, Awards has the same stage controls as the MC phone, with English labels: **START AWARDS**, **SHOW: <award>**, **REVEAL**, **NEXT: <award>**, **CLOSING**, **CLEAR**. (MC phone: MULAI AWARDS, TAMPILKAN, REVEAL, BERIKUTNYA, CLOSING, CLEAR STAGE.) Use the admin page as the backup when no MC phone works.
 3. A live door-prize draw blocks the award buttons until it is finished.
 4. Images fill the screen without cropping. On the LED wall (1520 × 640) they fill it edge to edge; on a 16:9 screen they show with black bars above and below.
 5. **Backup:** keep the Canva deck "Nourish Awards 2026" (or its PowerPoint export) on a spare laptop. If the stage laptop or the connection fails, the LED vendor switches the wall to it.

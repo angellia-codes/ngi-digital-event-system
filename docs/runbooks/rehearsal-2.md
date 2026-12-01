@@ -53,6 +53,8 @@ Run the whole awards segment from `event-day.md` with the LED vendor and the MC,
 - [ ] Two MC phones: tap on one, then tap on the other. The second phone shows the "moved" notice and refreshes.
 - [ ] Replace one image on Admin, Awards while it is on screen: the wall swaps by itself.
 - [ ] Airplane mode on one MC phone: the stage keeps the current image; the other phone carries on.
+- [ ] Full run on two MC phones, from standby to closing: MULAI AWARDS, all seven awards (TAMPILKAN, REVEAL, BERIKUTNYA), CLOSING. Both phones follow the same step; no award is skipped.
+- [ ] Legibility from the back of the room, on the LED: the smallest text (outlet and department names on the MVP page) can be read. If not, tell the designer before the final export.
 - [ ] Run to CLOSING, then CLEAR STAGE. The stage returns to idle.
 - [ ] Backup: the Canva deck (or PowerPoint) on the spare laptop opens and the LED vendor can switch to it. Time to switch: ______ seconds.
 
