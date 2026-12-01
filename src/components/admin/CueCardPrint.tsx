@@ -1,6 +1,7 @@
 'use client';
 import { Fragment } from 'react';
 import { groupPax, vipName, type McState, type PaxRow, type VipRow } from '@/lib/mc';
+import { cueNoteText, type AwardNote } from '@/lib/mc-awards';
 import { AWARDS } from '@/lib/stage-awards';
 import { prizeLabel, type PrizeRow } from '@/lib/prizes';
 import { formatTimeWita } from '@/lib/time';
@@ -15,9 +16,9 @@ export function CueCardPrint() {
   const rundown = useLoad<{ state: McState; prizes: PrizeRow[] }>('/api/admin/rundown');
   const vip = useLoad<{ vips: VipRow[] }>('/api/station/mc/vip');
   const pax = useLoad<{ rows: PaxRow[] }>('/api/station/mc/pax');
-  const awards = useLoad<{ notes: { award: string; mc_note: string | null }[] }>('/api/admin/awards');
+  const awards = useLoad<{ notes: AwardNote[] }>('/api/admin/awards');
 
-  if (rundown.loading || vip.loading || pax.loading) return <p className="adm-muted">Loading…</p>;
+  if (rundown.loading || vip.loading || pax.loading || awards.loading) return <p className="adm-muted">Loading…</p>;
   const segments = rundown.data?.state.segments ?? [];
   const vips = vip.data?.vips ?? [];
   const { total, outlets } = groupPax(pax.data?.rows ?? []);
@@ -41,7 +42,7 @@ export function CueCardPrint() {
           {s.kind === 'awards' && (
             <ol>
               {AWARDS.map((a) => (
-                <li key={a.key}><b>{a.label}</b> — {awards.data?.notes.find((n) => n.award === a.key)?.mc_note || 'no note'}</li>
+                <li key={a.key}><b>{a.label}</b> — {cueNoteText(awards.data?.notes, a.key)}</li>
               ))}
             </ol>
           )}

@@ -76,10 +76,11 @@ export function AwardsTab({ intervalMs = 2_000 }: { intervalMs?: number }) {
                 <span className="mc-seg__time">{i + 1}</span>
                 <span className="mc-seg__title">{a.label}{n.revealed_at && <span aria-label="done"> ✅</span>}</span>
               </button>
-              {(current || n.mc_note) && <div className="mc-seg__script">{n.mc_note || t('mc.award_no_note')}</div>}
+              {current && <div className="mc-seg__script">{n.mc_note || t('mc.award_no_note')}</div>}
               {pending?.kind === 'show' && pending.key === a.key && (
                 <div className="mc-confirm">
                   <p>{t('mc.award_confirm_show')}</p>
+                  {!current && <div className="mc-seg__script">{n.mc_note || t('mc.award_no_note')}</div>}
                   <div className="op__row">
                     <button type="button" className="btn--staff btn--staff-dark" disabled={busy} onClick={() => setPending(null)}>{t('mc.cancel')}</button>
                     <button type="button" className="btn--staff" disabled={busy} onClick={() => move(a.key, false)}>{t('mc.yes_next')}</button>

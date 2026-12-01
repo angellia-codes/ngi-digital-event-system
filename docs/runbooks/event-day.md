@@ -20,6 +20,8 @@ Times are relative to doors opening (T). Fill in the real times once the venue a
 
 The awards run on the stage laptop, from the **Awards** tab on the MC phone (or the same controls on Admin, Awards). The LED vendor plays the opener from the flashdisk. Button names: MULAI AWARDS = START AWARDS, TAMPILKAN = SHOW, REVEAL = REVEAL, BERIKUTNYA = NEXT, CLOSING = CLOSING, CLEAR STAGE = CLEAR STAGE.
 
+**Never open Admin → Awards on the stage laptop or on any screen that feeds the LED or a projector — it shows all winner images.**
+
 **Before the segment (technical contact):** on the stage laptop, move the mouse and check the counter bottom-left says **Awards 15/15** (next to **Videos 8/8 ready**). The opener file is on the LED vendor's flashdisk. The Canva deck "Nourish Awards 2026" (or its PowerPoint export) is open on a spare laptop as the backup. A live door-prize draw blocks the award buttons, so finish any draw first.
 
 1. DJ fades out. MC introduces the awards.

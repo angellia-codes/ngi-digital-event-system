@@ -1,7 +1,7 @@
 -- pgTAP: the Nourish Awards on the stage display (set_stage_award, set_award_image, set_award_note, award_state).
 -- Run with `supabase test db`.
 begin;
-select plan(81);
+select plan(82);
 
 insert into public.events (id, name, event_date, mode, doors_at)
 values ('00000000-0000-0000-0000-0000000000ed', 'T', '2026-12-08', 'rehearsal', now() + interval '30 days');
@@ -220,6 +220,8 @@ select is(public.set_stage_award('00000000-0000-0000-0000-0000000000ed', 'mvp', 
 select is(public.go_live('00000000-0000-0000-0000-0000000000ed', 'admin') ->> 'status', 'OK', 'go live');
 select is((select revealed_at from public.stage_award_notes where event_id = '00000000-0000-0000-0000-0000000000ed' and award_key = 'mvp'),
           null, 'go live clears revealed_at');
+select is((select phase from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ed'),
+          'idle', 'go live returns an award on screen to idle');
 
 select * from finish();
 rollback;

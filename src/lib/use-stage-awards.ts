@@ -57,7 +57,7 @@ export function useStageAwards() {
       if (cache) { // forget images that were replaced or removed (their objects are already gone)
         for (const req of await cache.keys()) if (!urls.has(req.url)) await cache.delete(req);
       }
-      for (const { url } of images) { // one at a time, in show order
+      for (const { url } of images) { // one at a time, in the order the list comes back (alphabetical by key, not show order)
         if (local.current.has(url)) continue;
         let blob: Blob | null = null;
         try { blob = await cachedBlob(cache, url); } catch { blob = null; }

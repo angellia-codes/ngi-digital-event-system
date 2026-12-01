@@ -42,3 +42,7 @@ export const noteFor = (notes: AwardNote[], key: AwardKey): AwardNote =>
   notes.find((n) => n.award === key) ?? { award: key, mc_note: null, revealed_at: null };
 
 export const isCurrentAward = (s: AwardStage | null, key: AwardKey): boolean => !!s && isAwardKey(s.award) && s.award === key;
+
+/** Cue-card line for an award's MC note: the note, "no note" when none was written, or a reprint warning when the notes did not load. */
+export const cueNoteText = (notes: AwardNote[] | null | undefined, key: AwardKey): string =>
+  !notes ? 'MC notes not loaded — reprint' : noteFor(notes, key).mc_note || 'no note';

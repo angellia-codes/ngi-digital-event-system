@@ -16,7 +16,7 @@ type Msg = { ok: boolean; text: string } | null;
 
 const BUTTON_TEXT = { start: 'START AWARDS', show: 'SHOW', reveal: 'REVEAL', next: 'NEXT', closing: 'CLOSING' } as const;
 
-function ImageSlot({ slot, image, onDone }: { slot: ImageKey; image?: { url: string; updated_at: string }; onDone: () => void }) {
+function ImageSlot({ slot, image, show, onDone }: { slot: ImageKey; image?: { url: string; updated_at: string }; show: boolean; onDone: () => void }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<Msg>(null);
 
@@ -44,8 +44,12 @@ function ImageSlot({ slot, image, onDone }: { slot: ImageKey; image?: { url: str
     <div className="adm-award-slot">
       <p className="adm-muted">{imageLabel(slot)}</p>
       {image ? (
+        show ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img className="adm-award-thumb" src={image.url} alt={imageLabel(slot)} width={190} height={80} />
+        ) : (
+          <p className="adm-muted">Image hidden</p>
+        )
       ) : (
         <p className="adm-award-missing" style={{ color: 'var(--nf-red, #d33)' }}><b>missing</b></p>
       )}
@@ -92,6 +96,7 @@ export function AwardsAdmin() {
   const { data, reload } = useLoad<AwardsState>('/api/admin/awards', 2_000);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<Msg>(null);
+  const [showImages, setShowImages] = useState(false);
 
   if (!data) return <p className="adm-muted">Loading…</p>;
   const imageOf = (k: ImageKey) => data.images.find((i) => i.key === k);
@@ -140,20 +145,24 @@ export function AwardsAdmin() {
       </div>
 
       <h2 className="adm-title">Images</h2>
+      <p className="adm-muted"><b>Never open this page on the stage laptop or on any screen that feeds the LED or a projector — it can show all winner images.</b></p>
+      <label className="adm-row">
+        <input type="checkbox" checked={showImages} onChange={(e) => setShowImages(e.target.checked)} /> Show winner images
+      </label>
       <div className="adm-table-wrap">
         <table className="adm-table">
           <thead><tr><th>Award</th><th>Title</th><th>Winner</th></tr></thead>
           <tbody>
             <tr>
               <td><b>Awards title</b></td>
-              <td><ImageSlot slot="awards-title" image={imageOf('awards-title')} onDone={reload} /></td>
+              <td><ImageSlot slot="awards-title" show image={imageOf('awards-title')} onDone={reload} /></td>
               <td />
             </tr>
             {AWARDS.map((a) => (
               <tr key={a.key}>
                 <td><b>{a.label}</b></td>
-                <td><ImageSlot slot={`${a.key}-title`} image={imageOf(`${a.key}-title`)} onDone={reload} /></td>
-                <td><ImageSlot slot={`${a.key}-winner`} image={imageOf(`${a.key}-winner`)} onDone={reload} /></td>
+                <td><ImageSlot slot={`${a.key}-title`} show image={imageOf(`${a.key}-title`)} onDone={reload} /></td>
+                <td><ImageSlot slot={`${a.key}-winner`} show={showImages} image={imageOf(`${a.key}-winner`)} onDone={reload} /></td>
               </tr>
             ))}
           </tbody>

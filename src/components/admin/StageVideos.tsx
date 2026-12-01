@@ -14,6 +14,7 @@ const PHASE_TEXT: Record<string, string> = {
   rolling: 'a door prize number',
   revealed: 'a door prize winner',
   void: 'a door prize redraw',
+  award: 'the Nourish Awards',
 };
 
 const ERRORS: Record<string, string> = {

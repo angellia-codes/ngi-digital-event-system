@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { awardNoticeKey, awardStatus, buttonLabelKey, noteFor, type AwardNote } from '@/lib/mc-awards';
+import { awardNoticeKey, awardStatus, buttonLabelKey, cueNoteText, noteFor, type AwardNote } from '@/lib/mc-awards';
 
 describe('awardStatus', () => {
   it('describes what the screen shows', () => {
@@ -42,5 +42,16 @@ describe('noteFor', () => {
   it('finds a note or returns an empty one', () => {
     expect(noteFor(notes, 'mvp').revealed_at).toBe('2026-12-08T10:00:00Z');
     expect(noteFor(notes, 'beoty')).toEqual({ award: 'beoty', mc_note: null, revealed_at: null });
+  });
+});
+
+describe('cueNoteText', () => {
+  const notes: AwardNote[] = [{ award: 'mvp', mc_note: 'Say: Ah-yoo', revealed_at: null }];
+  it('prints the note, "no note" for an empty one, and a reprint warning when notes did not load', () => {
+    expect(cueNoteText(notes, 'mvp')).toBe('Say: Ah-yoo');
+    expect(cueNoteText(notes, 'beoty')).toBe('no note');
+    expect(cueNoteText([{ award: 'mvp', mc_note: '', revealed_at: null }], 'mvp')).toBe('no note');
+    expect(cueNoteText(null, 'mvp')).toBe('MC notes not loaded — reprint');
+    expect(cueNoteText(undefined, 'mvp')).toBe('MC notes not loaded — reprint');
   });
 });

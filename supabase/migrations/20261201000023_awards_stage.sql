@@ -369,7 +369,7 @@ begin
   return jsonb_build_object('status', 'OK');
 end $$;
 
--- Go live: same as 20261101000006_admin_functions.sql, and the reveal marks from the rehearsal clear. Images and notes stay.
+-- Go live: same as 20261101000006_admin_functions.sql, the reveal marks from the rehearsal clear and an award on screen returns to idle. Images and notes stay.
 create or replace function public.go_live(p_event uuid, p_actor text) returns jsonb
 language plpgsql security definer set search_path = public, extensions
 as $$
@@ -379,6 +379,10 @@ begin
     return jsonb_build_object('status', 'NOT_REHEARSAL');
   end if;
   update public.stage_award_notes set revealed_at = null where event_id = p_event;
+  -- A rehearsal image must not stay on the wall at go-live; a playing video is left alone.
+  if exists (select 1 from public.stage_state where event_id = p_event and phase = 'award') then
+    perform public.stage_write(p_event, 'idle', '{}'::jsonb);
+  end if;
   perform public.audit(p_event, 'admin', p_actor, 'go_live', 'event', p_event::text, '{}'::jsonb);
   return jsonb_build_object('status', 'OK');
 end $$;

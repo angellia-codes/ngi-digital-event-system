@@ -96,6 +96,8 @@ Deck pages 1 and 2 are not used.
 
 **To change a name or photo:** fix it in Canva, export that page again, then **Replace** on Admin, Awards. The stage swaps by itself, even if that page is on screen.
 
+**Never open Admin → Awards on the stage laptop or on any screen that feeds the LED or a projector — it shows all winner images.**
+
 **MC notes:** type the words the MC says for each award on Admin, Awards. They show on the MC phone, Awards tab.
 
 **On the day:**

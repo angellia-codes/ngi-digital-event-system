@@ -56,6 +56,9 @@ Run the whole awards segment from `event-day.md` with the LED vendor and the MC,
 - [ ] Full run on two MC phones, from standby to closing: MULAI AWARDS, all seven awards (TAMPILKAN, REVEAL, BERIKUTNYA), CLOSING. Both phones follow the same step; no award is skipped.
 - [ ] Legibility from the back of the room, on the LED: the smallest text (outlet and department names on the MVP page) can be read. If not, tell the designer before the final export.
 - [ ] Run to CLOSING, then CLEAR STAGE. The stage returns to idle.
+- [ ] With the anon key, a storage list of bucket `stage-awards` returns nothing.
+- [ ] On an MVP title step, the publicly readable `stage_state` payload holds `mvp-title` only (no `mvp-winner`).
+- [ ] Use placeholder winner images for any rehearsal attended by staff who shouldn't see results.
 - [ ] Backup: the Canva deck (or PowerPoint) on the spare laptop opens and the LED vendor can switch to it. Time to switch: ______ seconds.
 
 ## 6. After

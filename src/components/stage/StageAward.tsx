@@ -9,7 +9,7 @@ type Props = {
   reduce: boolean;
   /** Local copy of a URL when the laptop has one (`useStageAwards().source`). */
   source: (url: string) => string;
-  /** The stage revision: a failed load is tried again when it changes. */
+  /** The stage revision: a failed load is also tried again when it changes. */
   rev?: number;
 };
 
@@ -22,6 +22,7 @@ type Props = {
 export function StageAward({ src, reduce, source, rev = 0 }: Props) {
   const [loaded, setLoaded] = useState<ReadonlyMap<string, string>>(() => new Map()); // URL -> the source that loaded
   const [shown, setShown] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0); // bumped by the 2 s timer after a failed load
   const [prev, setPrev] = useState<string | null>(null); // the image fading out under the new one
   const loadedRef = useRef(loaded);
   loadedRef.current = loaded;
@@ -40,12 +41,14 @@ export function StageAward({ src, reduce, source, rev = 0 }: Props) {
     const resolved = source(src);
     const img = new Image();
     img.src = resolved;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     img.decode().then(
       () => { if (!cancelled) setLoaded((m) => new Map(m).set(src, resolved)); },
-      () => { /* keep what is on screen; the next revision tries again */ },
+      // keep what is on screen and try again shortly (a new revision also retries at once)
+      () => { if (!cancelled) timer = setTimeout(() => setRetry((n) => n + 1), 2000); },
     );
-    return () => { cancelled = true; };
-  }, [src, rev, source]);
+    return () => { cancelled = true; if (timer) clearTimeout(timer); };
+  }, [src, rev, source, retry]);
 
   if (src === null) return null;
   const top = want ? loaded.get(want) : undefined;
