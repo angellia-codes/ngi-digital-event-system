@@ -19,7 +19,7 @@ describe('stage videos', () => {
   });
   it('finds a loop by key and ignores unknown keys', () => {
     expect(stageVideo('retro_tv')?.label).toBe('Retro TV');
-    expect(stageVideo('candid_cam')?.file).toBe('nf26-candid-cam.mp4');
+    expect(stageVideo('candid_cam')?.file).toBe('nf26-candid-cam-v2.mp4');
     expect(stageVideo('bod_made')?.label).toBe('BOD — Made Bagia Arsana');
     expect(stageVideo('karaoke')).toBeUndefined();
     expect(stageVideo(undefined)).toBeUndefined();

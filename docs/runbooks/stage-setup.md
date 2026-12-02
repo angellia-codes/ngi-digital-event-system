@@ -51,7 +51,7 @@ Eight silent loops can play on the stage display: Welcome, Synthwave Sunset, Ret
 | Retro TV | `nf26-retro-tv.mp4` |
 | Neon City | `nf26-neoncity.mp4` |
 | Sunset | `nf26-sunset.mp4` |
-| Candid Cam | `nf26-candid-cam.mp4` |
+| Candid Cam | `nf26-candid-cam-v2.mp4` |
 | BOD — Elle Georgiou | `nf26-bod-elle-georgiou.mp4` |
 | BOD — Made Bagia Arsana | `nf26-bod-made-bagia-arsana.mp4` |
 
