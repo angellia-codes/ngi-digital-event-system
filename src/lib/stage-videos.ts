@@ -11,7 +11,7 @@ export const STAGE_VIDEOS = [
   { key: 'retro_tv', label: 'Retro TV', file: 'nf26-retro-tv.mp4' },
   { key: 'neon_city', label: 'Neon City', file: 'nf26-neoncity.mp4' },
   { key: 'sunset', label: 'Sunset', file: 'nf26-sunset.mp4' },
-  { key: 'candid_cam', label: 'Candid Cam', file: 'nf26-candid-cam.mp4' },
+  { key: 'candid_cam', label: 'Candid Cam', file: 'nf26-candid-cam-v2.mp4' },
   { key: 'bod_elle', label: 'BOD — Elle Georgiou', file: 'nf26-bod-elle-georgiou.mp4' },
   { key: 'bod_made', label: 'BOD — Made Bagia Arsana', file: 'nf26-bod-made-bagia-arsana.mp4' },
 ] as const;
