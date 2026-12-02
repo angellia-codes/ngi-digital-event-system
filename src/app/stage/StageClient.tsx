@@ -1,13 +1,16 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { StageAward } from '@/components/stage/StageAward';
 import { StageVideo } from '@/components/stage/StageVideo';
 import { StageView } from '@/components/stage/StageView';
 import { translate } from '@/lib/i18n/strings';
 import { slotViews } from '@/lib/stage';
+import { awardLayerSrc } from '@/lib/stage-award-layer';
 import { stageVideo } from '@/lib/stage-videos';
 import { fitScale } from '@/lib/stage-fit';
 import { createSound } from '@/lib/stage-sound';
 import { useStage, type StageConfig } from '@/lib/use-stage';
+import { useStageAwards } from '@/lib/use-stage-awards';
 import { useStageVideos } from '@/lib/use-stage-videos';
 
 function useFit(): number {
@@ -26,6 +29,8 @@ export function StageClient(cfg: StageConfig) {
   const scale = useFit();
   const videos = useStageVideos(cfg.url);
   const playing = row?.phase === 'video' ? stageVideo(row.payload.video)?.key : undefined;
+  const awards = useStageAwards();
+  const awardSrc = awardLayerSrc(cfg.url, row); // only the image the stage row names; null outside the award phase
   const sound = useMemo(() => createSound(), []);
   const [soundOn, setSoundOn] = useState(false);
   const [active, setActive] = useState(false);
@@ -78,6 +83,7 @@ export function StageClient(cfg: StageConfig) {
         {row ? <StageView row={row} views={views} delays={delays} /> : <div className="stage__boot" />}
       </div>
       {playing && <StageVideo videoKey={playing} source={videos.source} />}
+      <StageAward src={awardSrc} reduce={reduce || safe} source={awards.source} rev={row?.rev ?? 0} />
       <div className="stage__controls">
         {!safe && (
           <button type="button" className="stage__btn" onClick={enableSound} disabled={soundOn}>
@@ -87,6 +93,9 @@ export function StageClient(cfg: StageConfig) {
         <button type="button" className="stage__btn" onClick={fullscreen}>{translate(lang, 'stage.fullscreen')}</button>
         <button type="button" className="stage__btn" onClick={videos.refresh} title={translate(lang, 'stage.videos_reload')}>
           {translate(lang, 'stage.videos', { ready: videos.ready, total: videos.total })}
+        </button>
+        <button type="button" className="stage__btn" onClick={awards.refresh} title={translate(lang, 'stage.awards_reload')}>
+          {translate(lang, 'stage.awards', { ready: awards.ready, total: awards.total })}
         </button>
       </div>
       {signedOut && <div className="stage__notice" role="alert">{translate(lang, 'stage.signed_out')}</div>}

@@ -74,13 +74,17 @@ html:has(.stage), body:has(.stage) { overflow: hidden; background: #000; }
 /* A loop fills the whole window, outside the 16:9 board: edge to edge on the 1520 × 640 LED wall, letterboxed on 16:9. */
 .stage__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
 
-.stage__controls { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 10px; opacity: 0; transition: opacity .2s; }
-.stage--active /* A loop fills the whole window, outside the 16:9 board: edge to edge on the 1520 × 640 LED wall, letterboxed on 16:9. */
-.stage__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+/* An award image fills the whole window above the board and any loop, never cropped. Black behind it while it loads. */
+.stage__award { position: fixed; inset: 0; z-index: 10; background: #000; }
+.stage__award-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage__award-img--in { animation: nf-fade .6s ease-in-out both; }
+.stage__award-img--out { animation: nf-out .6s ease-in-out both; }
 
-.stage__controls { opacity: 1; }
+/* Controls and the signed-out notice stay above the award layer. */
+.stage__controls { position: absolute; z-index: 20; left: 16px; bottom: 16px; display: flex; gap: 10px; opacity: 0; transition: opacity .2s; }
+.stage--active .stage__controls { opacity: 1; }
 .stage__btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid var(--nf-gold); background: rgba(0,0,0,.75); color: var(--nf-gold); font-family: var(--nf-font-label); font-weight: 600; letter-spacing: .1em; }
-.stage__notice { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 40px; text-align: center; background: rgba(0,0,0,.92); color: var(--nf-pink); font-family: var(--nf-font-heading); font-size: 40px; }
+.stage__notice { position: absolute; z-index: 30; inset: 0; display: flex; align-items: center; justify-content: center; padding: 40px; text-align: center; background: rgba(0,0,0,.92); color: var(--nf-pink); font-family: var(--nf-font-heading); font-size: 40px; }
 
 .stage-gate { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: #000; color: var(--nf-text); }
 .stage-gate h1 { margin: 0; font-family: var(--nf-font-display); font-weight: 400; color: var(--nf-gold); }

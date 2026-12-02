@@ -9,7 +9,7 @@ import { useLoad } from '@/lib/use-load';
 
 type Draft = {
   title: string; planned_time: string; duration_min: string; sort_order: string; pic: string; script: string;
-  kind: 'normal' | 'door_prize'; prize_ids: string[];
+  kind: 'normal' | 'door_prize' | 'awards'; prize_ids: string[];
 };
 const EMPTY: Draft = { title: '', planned_time: '', duration_min: '10', sort_order: '', pic: '', script: '', kind: 'normal', prize_ids: [] };
 const toDraft = (s: Segment): Draft => ({
@@ -36,6 +36,7 @@ function Fields({ d, set, prizes, takenBy }: {
         <select className="adm-select" aria-label="Kind" value={d.kind} onChange={(e) => set({ ...d, kind: e.target.value as Draft['kind'] })}>
           <option value="normal">Normal</option>
           <option value="door_prize">Door prize</option>
+          <option value="awards">Awards</option>
         </select>
       </div>
       <label className="adm-field">
@@ -144,7 +145,7 @@ export function RundownEditor() {
                 <tr key={s.id}>
                   <td>{s.sort_order}</td>
                   <td>{formatTimeWita(s.planned_start)}</td>
-                  <td><b>{s.title}</b>{s.kind === 'door_prize' && <> <span className="adm-badge adm-badge--gold">door prize</span></>}</td>
+                  <td><b>{s.title}</b>{s.kind === 'door_prize' && <> <span className="adm-badge adm-badge--gold">door prize</span></>}{s.kind === 'awards' && <> <span className="adm-badge adm-badge--pink">awards</span></>}</td>
                   <td>{s.duration_min}</td>
                   <td>{s.pic ?? ''}</td>
                   <td>{s.prizes.map((p) => p.name).join(', ')}</td>

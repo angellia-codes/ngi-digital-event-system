@@ -1,6 +1,8 @@
 'use client';
 import { Fragment } from 'react';
 import { groupPax, vipName, type McState, type PaxRow, type VipRow } from '@/lib/mc';
+import { cueNoteText, type AwardNote } from '@/lib/mc-awards';
+import { AWARDS } from '@/lib/stage-awards';
 import { prizeLabel, type PrizeRow } from '@/lib/prizes';
 import { formatTimeWita } from '@/lib/time';
 import { useLoad } from '@/lib/use-load';
@@ -14,8 +16,9 @@ export function CueCardPrint() {
   const rundown = useLoad<{ state: McState; prizes: PrizeRow[] }>('/api/admin/rundown');
   const vip = useLoad<{ vips: VipRow[] }>('/api/station/mc/vip');
   const pax = useLoad<{ rows: PaxRow[] }>('/api/station/mc/pax');
+  const awards = useLoad<{ notes: AwardNote[] }>('/api/admin/awards');
 
-  if (rundown.loading || vip.loading || pax.loading) return <p className="adm-muted">Loading…</p>;
+  if (rundown.loading || vip.loading || pax.loading || awards.loading) return <p className="adm-muted">Loading…</p>;
   const segments = rundown.data?.state.segments ?? [];
   const vips = vip.data?.vips ?? [];
   const { total, outlets } = groupPax(pax.data?.rows ?? []);
@@ -36,6 +39,13 @@ export function CueCardPrint() {
         <section key={s.id} className="cue__seg">
           <h3>{formatTimeWita(s.planned_start)} · {s.title} <small>({s.duration_min} min{s.pic ? ` · PIC ${s.pic}` : ''})</small></h3>
           {s.script && <p className="cue__script">{s.script}</p>}
+          {s.kind === 'awards' && (
+            <ol>
+              {AWARDS.map((a) => (
+                <li key={a.key}><b>{a.label}</b> — {cueNoteText(awards.data?.notes, a.key)}</li>
+              ))}
+            </ol>
+          )}
           {s.kind === 'door_prize' && (
             <ol>
               {s.prizes.map((p) => (

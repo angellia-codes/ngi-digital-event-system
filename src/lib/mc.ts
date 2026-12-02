@@ -6,7 +6,7 @@ export type SegmentPrize = {
 };
 export type Segment = {
   id: string; sort_order: number; title: string; planned_start: string; duration_min: number;
-  pic: string | null; script: string | null; kind: 'normal' | 'door_prize';
+  pic: string | null; script: string | null; kind: 'normal' | 'door_prize' | 'awards';
   started_at: string | null; ended_at: string | null; prizes: SegmentPrize[];
 };
 export type McPhase = 'not_started' | 'running' | 'ended';

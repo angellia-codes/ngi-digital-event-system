@@ -40,7 +40,28 @@ Follow `stage-setup.md` steps 1 to 7 on the real projector.
 - [ ] The prize desk knows what to do when a name is called.
 - [ ] Everyone has read the failure playbook row for their own role.
 
-## 5. After
+## 5. Nourish Awards on the stage (20 minutes)
+
+Run the whole awards segment from `event-day.md` with the LED vendor and the MC, on the real wall.
+
+- [ ] Stage laptop shows **Awards 15/15** (move the mouse, bottom-left).
+- [ ] Opener from the flashdisk ends on its title; the switch back to the stage laptop shows the same title and nobody sees a jump.
+- [ ] The stage is letterboxed correctly on a 16:9 screen (black bars, nothing cut off).
+- [ ] Fast stepping: title, then REVEAL, then the next title, several times quickly. Every award shows the right page, none is skipped.
+- [ ] Reload the stage (F5) on a title step: it returns to the same title and the winner stays hidden.
+- [ ] MC phone: the tab bar fits on one row.
+- [ ] Two MC phones: tap on one, then tap on the other. The second phone shows the "moved" notice and refreshes.
+- [ ] Replace one image on Admin, Awards while it is on screen: the wall swaps by itself.
+- [ ] Airplane mode on one MC phone: the stage keeps the current image; the other phone carries on.
+- [ ] Full run on two MC phones, from standby to closing: MULAI AWARDS, all seven awards (TAMPILKAN, REVEAL, BERIKUTNYA), CLOSING. Both phones follow the same step; no award is skipped.
+- [ ] Legibility from the back of the room, on the LED: the smallest text (outlet and department names on the MVP page) can be read. If not, tell the designer before the final export.
+- [ ] Run to CLOSING, then CLEAR STAGE. The stage returns to idle.
+- [ ] With the anon key, a storage list of bucket `stage-awards` returns nothing.
+- [ ] On an MVP title step, the publicly readable `stage_state` payload holds `mvp-title` only (no `mvp-winner`).
+- [ ] Use placeholder winner images for any rehearsal attended by staff who shouldn't see results.
+- [ ] Backup: the Canva deck (or PowerPoint) on the spare laptop opens and the LED vendor can switch to it. Time to switch: ______ seconds.
+
+## 6. After
 
 - [ ] Remove placeholder prizes if used. Admin, Settings: **Reset rehearsal data** (type RESET). Dashboard shows zeros.
 - [ ] Confirm the PINs still work (they are rotated the day before the event, not now).
