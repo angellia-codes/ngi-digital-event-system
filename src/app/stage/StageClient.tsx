@@ -8,6 +8,7 @@ import { slotViews } from '@/lib/stage';
 import { awardLayerSrc } from '@/lib/stage-award-layer';
 import { stageVideo } from '@/lib/stage-videos';
 import { fitScale } from '@/lib/stage-fit';
+import { cueSnap, cuesFor, type CueSnap } from '@/lib/stage-cues';
 import { createSound } from '@/lib/stage-sound';
 import { useStage, type StageConfig } from '@/lib/use-stage';
 import { useStageAwards } from '@/lib/use-stage-awards';
@@ -41,19 +42,22 @@ export function StageClient(cfg: StageConfig) {
   const reduce = !!row?.options.reduce_effects;
   const views = row ? slotViews(row, starts, now) : [];
 
-  // Sound cues (never in projector-safe mode, never before the first tap).
-  const landed = views.filter((v) => v.kind === 'landed').length;
-  const revealed = views.filter((v) => v.kind === 'revealed').length;
-  const isVoid = row?.phase === 'void';
-  const prev = useRef<{ landed: number; revealed: number; isVoid: boolean } | null>(null);
+  // Sound cues (never before the first tap). They also play in the projector-safe look: that look is about the picture.
+  const snap = row ? cueSnap(row, views) : null;
+  const snapKey = snap ? JSON.stringify(snap) : '';
+  const prev = useRef<CueSnap | null>(null);
   useEffect(() => {
+    if (!snap) return;
     const p = prev.current;
-    prev.current = { landed, revealed, isVoid };
-    if (!p || !soundOn || safe) return; // the first state after a load is not an event
-    if (isVoid && !p.isVoid) sound.play('void');
-    else if (revealed > p.revealed) sound.play('revealed');
-    else if (landed > p.landed) sound.play('landed');
-  }, [landed, revealed, isVoid, soundOn, safe, sound]);
+    prev.current = snap;
+    if (!soundOn) return; // the first state after a load is not an event (cuesFor returns nothing for p = null)
+    for (const action of cuesFor(p, snap)) {
+      if (action === 'stop-roll') sound.stopRoll();
+      else sound.play(action);
+    }
+    // snapKey stands in for snap: the effect runs only when what the cues depend on has changed
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [snapKey, soundOn, sound]);
 
   const enableSound = useCallback(async () => { if (await sound.enable()) setSoundOn(true); }, [sound]);
   const fullscreen = useCallback(() => {
@@ -70,11 +74,11 @@ export function StageClient(cfg: StageConfig) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'f' || e.key === 'F') fullscreen();
-      if ((e.key === 's' || e.key === 'S') && !safe) enableSound();
+      if (e.key === 's' || e.key === 'S') enableSound();
     };
     window.addEventListener('keydown', onKey);
     return () => { window.removeEventListener('keydown', onKey); clearTimeout(hideTimer.current); };
-  }, [fullscreen, enableSound, safe]);
+  }, [fullscreen, enableSound]);
 
   const classes = ['stage', active ? 'stage--active' : '', safe ? 'stage--safe' : '', reduce ? 'stage--reduce' : ''].filter(Boolean).join(' ');
   return (
@@ -85,11 +89,9 @@ export function StageClient(cfg: StageConfig) {
       {playing && <StageVideo videoKey={playing} source={videos.source} />}
       <StageAward src={awardSrc} reduce={reduce || safe} source={awards.source} rev={row?.rev ?? 0} />
       <div className="stage__controls">
-        {!safe && (
-          <button type="button" className="stage__btn" onClick={enableSound} disabled={soundOn}>
-            {translate(lang, soundOn ? 'stage.sound_on' : 'stage.sound')}
-          </button>
-        )}
+        <button type="button" className="stage__btn" onClick={enableSound} disabled={soundOn}>
+          {translate(lang, soundOn ? 'stage.sound_on' : 'stage.sound')}
+        </button>
         <button type="button" className="stage__btn" onClick={fullscreen}>{translate(lang, 'stage.fullscreen')}</button>
         <button type="button" className="stage__btn" onClick={videos.refresh} title={translate(lang, 'stage.videos_reload')}>
           {translate(lang, 'stage.videos', { ready: videos.ready, total: videos.total })}

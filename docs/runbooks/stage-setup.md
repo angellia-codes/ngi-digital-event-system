@@ -16,10 +16,27 @@ Used at Rehearsal 2 (at the venue) and on 8 December. About 15 minutes.
 1. **Get the link.** Admin, Settings, Stage display, **Create display key**. The link is shown once. Copy it and keep it in the HR password manager. Making a new key signs out every open display.
 2. **Open the link on the projector laptop.** The address bar changes to `…/stage` (the key disappears). The board shows the wordmark and "UNDIAN DIMULAI SEBENTAR LAGI". The cookie lasts 36 hours; opening the link again is always safe.
 3. **Full screen.** Press **F** (or move the mouse and click "Layar penuh"). Set the laptop display to 1920 × 1080 or 1280 × 720, mirrored to the projector. The picture scales to any 16:9 screen; it is never cropped.
-4. **Sound.** Press **S** (or click "Aktifkan suara") once; you hear a short beep. Browsers refuse audio until someone clicks, so this must be done on the day. Sound is off in the projector-safe look.
-5. **Look.** If the projector is dim or washes out colours, tick **Projector-safe look** in Admin, Settings, Stage display (flat black, white names, no glows, no sound). Decide at Rehearsal 2, on the real projector, and leave it.
+4. **Sound.** The laptop's audio goes into the venue mixer (ask the sound vendor for a channel). Press **S** (or click "Aktifkan suara") once; you hear a short beep and the button turns to "Suara aktif" once the cue files are loaded. Browsers refuse audio until someone clicks, so this must be done on the day, and again after any reload. The stage then plays its own cues (table below). Set the laptop volume to 100% and let the vendor set the level on the mixer during the test draw.
+5. **Look.** If the projector is dim or washes out colours, tick **Projector-safe look** in Admin, Settings, Stage display (flat black, white names, no glows; the sound cues still play). Decide at Rehearsal 2, on the real projector, and leave it.
 6. **Connection check.** On the MC phone, open the draw screen. The dot at the top turns green ("LAYAR PANGGUNG TERHUBUNG") within about 15 seconds. Pink means no heartbeat for 15 seconds or more.
 7. **Test a draw** (rehearsal mode only, never after Go live): MC taps TAMPILKAN HADIAH, then UNDI SEKARANG, then KONFIRMASI. Check that the number is readable from the back row, the name appears only after KONFIRMASI, and nothing says "selamat" or "congratulations".
+
+## Sound cues the stage plays by itself
+
+The vendor must **not** play these from the cue pack at the same moments, or they double up. Everything else in the pack (walk-up stingers, GOT intro/outro, beds, tape stop, opening and closing effects) stays with the vendor.
+
+| When | Sound |
+| :---- | :---- |
+| UNDI SEKARANG (numbers start rolling) | 5-second snare roll; the cymbal lands as the number stops |
+| A number lands with no roll (reduced effects) | Short TV-static flip |
+| KONFIRMASI (one winner or a whole batch) | Winner stinger + crowd cheer |
+| TIDAK HADIR | Old-TV power-off zap |
+| Awards: an award title appears (or is re-shown) | Short TV-static flip |
+| Awards: REVEAL | Winner stinger + crowd cheer |
+| Awards: REVEAL of Best Employee of the Year | Confetti cannon + stinger + cheer |
+| Standby / closing title, prize shown, videos | Silent |
+
+Reopening or reloading the display never plays a cue for what is already on screen.
 
 ## Messages on a black page
 
