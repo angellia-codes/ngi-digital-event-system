@@ -23,3 +23,13 @@
 .adm-video--live { border-color: var(--nf-green); box-shadow: 0 0 0 2px var(--nf-green) inset; }
 .adm-video__name { margin: 0; font-family: var(--nf-font-heading); font-size: 20px; text-transform: uppercase; color: var(--nf-text); }
 .adm-video__file { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+/* Admin → Sound */
+.adm-sound-group { margin-bottom: 8px; }
+.adm-sound-group__title { margin: 18px 0 10px; font-family: var(--nf-font-heading); font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: var(--nf-gold); }
+.adm-sound__btns { display: flex; gap: 8px; margin-top: auto; }
+.adm-sound__btns .btn { min-height: 52px; }
+.adm-sound__btns .btn--gold { flex: 1; font-size: 15px; }
+.adm-sound__btns .btn--danger { width: 56px; font-size: 18px; }
+.adm-sound--sent { box-shadow: 0 0 0 3px var(--nf-green); }
+.adm-sound__on { color: var(--nf-green); }
+.adm-sound__off { color: var(--nf-pink); }

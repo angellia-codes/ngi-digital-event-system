@@ -4,8 +4,11 @@
 
 ## Decisions
 - The stage laptop's audio is patched into the venue PA.
-- The sound vendor plays every manual cue from the "NourishFest 2026 Sound Cues" pack (walk-up/walk-off stingers, GOT intro/outro, background beds, tape stop, opening/closing effects).
-- The stage display plays its own cues automatically on the door-prize draw and the Nourish Awards (option A). There is no MC sound board.
+- The stage display plays its own cues automatically on the door-prize draw and the Nourish Awards (option A).
+- (Later the same day) Every other cue of the pack gets a button in **Admin → Sound**. A tap is sent to the stage
+  display (table `stage_sound`, Realtime + polling fallback) and played on the stage laptop through the PA. The HR
+  sound operator runs it; the vendor stops playing the pack (mics and DJ only). Migration 24, `src/lib/sound-board.ts`,
+  `src/lib/use-sound-board.ts`, `src/components/admin/SoundBoard.tsx`.
 - The cues also play in the projector-safe look (it used to mute them): that switch is about the picture.
 
 ## Cue map

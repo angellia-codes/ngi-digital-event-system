@@ -23,7 +23,7 @@ Used at Rehearsal 2 (at the venue) and on 8 December. About 15 minutes.
 
 ## Sound cues the stage plays by itself
 
-The vendor must **not** play these from the cue pack at the same moments, or they double up. Everything else in the pack (walk-up stingers, GOT intro/outro, beds, tape stop, opening and closing effects) stays with the vendor.
+These play automatically from the draw and the awards. Nobody plays them by hand.
 
 | When | Sound |
 | :---- | :---- |
@@ -37,6 +37,22 @@ The vendor must **not** play these from the cue pack at the same moments, or the
 | Standby / closing title, prize shown, videos | Silent |
 
 Reopening or reloading the display never plays a cue for what is already on screen.
+
+## Sound board (Admin → Sound)
+
+Every other cue (opening, BOD walk-up/walk-off and speech background, MC transitions, awards background and extra
+hits, GOT intro/outro, closing) is played by the **HR sound operator** from **Admin → Sound** on a phone or a laptop
+that is **not** the stage laptop. The stage laptop plays the cue through the PA; the sound vendor only runs the mics
+and the DJ.
+
+1. On the stage laptop, after step 4, wait until the sound button stops counting (`Suara aktif`, no `n/19`): every
+   cue is then stored on the laptop.
+2. On the operator's device, open Admin → Sound. The top card must read **Connected · Sound ON**. "Sound OFF" means
+   step 4 was not done (or the stage page was reloaded): press S on the stage laptop again.
+3. Tap a cue to play it; ■ fades it out over a second. Backgrounds loop until stopped, and starting one fades the
+   other out. **■ Stop all sounds** fades everything out, including a running door-prize roll.
+4. If the connection drops, a tap is still played when it arrives within 5 seconds; older taps are skipped rather
+   than played late.
 
 ## Messages on a black page
 

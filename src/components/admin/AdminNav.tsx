@@ -12,6 +12,7 @@ const LINKS = [
   { href: '/admin/rundown', label: 'Rundown' },
   { href: '/admin/draws', label: 'Draws' },
   { href: '/admin/stage-videos', label: 'Stage videos' },
+  { href: '/admin/sound', label: 'Sound' },
   { href: '/admin/awards', label: 'Awards' },
   { href: '/admin/reports', label: 'Reports' },
   { href: '/admin/audit', label: 'Audit' },
