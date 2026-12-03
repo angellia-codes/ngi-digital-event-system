@@ -20,7 +20,7 @@ Follow `stage-setup.md` steps 1 to 7 on the real projector.
 
 - [ ] Number and name readable from the back row of the seating.
 - [ ] Gold, pink and green are distinguishable. If not, tick **Projector-safe look** and look again. Decision: normal / projector-safe.
-- [ ] Sound audible in the room at a normal volume. Decision: sound on / off.
+- [ ] Laptop audio patched into the venue mixer. Run one test draw (roll, KONFIRMASI, TIDAK HADIR) and one award (title, REVEAL): every cue audible over the room at the vendor's level, nothing doubled by the vendor. Decision: sound on / off.
 - [ ] 16:9 fills the screen; nothing is cut off; no scrollbars; cursor hidden after 3 seconds.
 - [ ] The MC's dot turns green and stays green for 10 minutes.
 
