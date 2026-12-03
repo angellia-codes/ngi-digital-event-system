@@ -15,7 +15,7 @@ const RECONCILE_MS = 30_000; // slow safety net even while Realtime says it is f
  * Keeps one `StageRow` up to date. Three sources feed the same `apply()`: the first fetch, Realtime, and polling.
  * `apply()` keeps a row only if its `rev` is higher, so late or duplicate deliveries change nothing.
  */
-export function useStage(cfg: StageConfig) {
+export function useStage(cfg: StageConfig, soundOn = false) {
   const [row, setRow] = useState<StageRow | null>(null);
   const [delays, setDelays] = useState<Record<number, number>>({});
   const [now, setNow] = useState(() => Date.now());
@@ -75,16 +75,25 @@ export function useStage(cfg: StageConfig) {
     return () => { clearTimeout(start); if (interval) clearInterval(interval); };
   }, [realtimeUp, poll]);
 
-  // Heartbeat: tells the operator's phone this display is alive.
+  // Heartbeat: tells the operator's phone this display is alive, and the admin sound board whether its sound is on.
+  const sound = useRef(soundOn);
+  const beatNow = useRef<() => void>(() => {});
   useEffect(() => {
     const beat = async () => {
-      const r = await api('/api/stage/heartbeat', {});
+      const r = await api('/api/stage/heartbeat', { sound: sound.current });
       if (r.http === 401) setSignedOut(true);
     };
+    beatNow.current = beat;
     beat();
     const id = setInterval(beat, HEARTBEAT_MS);
     return () => clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    if (sound.current === soundOn) return;
+    sound.current = soundOn;
+    beatNow.current();
+  }, [soundOn]);
 
   // Keep the projector awake.
   useEffect(() => {

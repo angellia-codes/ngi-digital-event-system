@@ -10,6 +10,7 @@ import { stageVideo } from '@/lib/stage-videos';
 import { fitScale } from '@/lib/stage-fit';
 import { cueSnap, cuesFor, type CueSnap } from '@/lib/stage-cues';
 import { createSound } from '@/lib/stage-sound';
+import { useSoundBoard } from '@/lib/use-sound-board';
 import { useStage, type StageConfig } from '@/lib/use-stage';
 import { useStageAwards } from '@/lib/use-stage-awards';
 import { useStageVideos } from '@/lib/use-stage-videos';
@@ -26,14 +27,15 @@ function useFit(): number {
 }
 
 export function StageClient(cfg: StageConfig) {
-  const { row, delays, starts, now, signedOut } = useStage(cfg);
+  const [soundOn, setSoundOn] = useState(false);
+  const { row, delays, starts, now, signedOut } = useStage(cfg, soundOn);
   const scale = useFit();
   const videos = useStageVideos(cfg.url);
   const playing = row?.phase === 'video' ? stageVideo(row.payload.video)?.key : undefined;
   const awards = useStageAwards();
   const awardSrc = awardLayerSrc(cfg.url, row); // only the image the stage row names; null outside the award phase
   const sound = useMemo(() => createSound(), []);
-  const [soundOn, setSoundOn] = useState(false);
+  const [boardReady, setBoardReady] = useState(0);
   const [active, setActive] = useState(false);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -59,7 +61,24 @@ export function StageClient(cfg: StageConfig) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [snapKey, soundOn, sound]);
 
-  const enableSound = useCallback(async () => { if (await sound.enable()) setSoundOn(true); }, [sound]);
+  // Admin sound board: cues tapped in Admin → Sound play here, through the PA. Nothing plays before the first tap.
+  const soundOnRef = useRef(false);
+  soundOnRef.current = soundOn;
+  useSoundBoard(cfg, (cmd) => {
+    if (!soundOnRef.current) return;
+    if (cmd.action === 'stop_all') sound.stopAllBoard();
+    else if (cmd.cue && cmd.action === 'stop') sound.stopBoard(cmd.cue);
+    else if (cmd.cue) void sound.playBoard(cmd.cue);
+  });
+
+  const enableSound = useCallback(async () => {
+    if (!(await sound.enable())) return;
+    setSoundOn(true);
+    const tick = setInterval(() => setBoardReady(sound.boardReady()), 500);
+    await sound.preloadBoard();
+    clearInterval(tick);
+    setBoardReady(sound.boardReady());
+  }, [sound]);
   const fullscreen = useCallback(() => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else document.documentElement.requestFullscreen().catch(() => {});
@@ -91,6 +110,7 @@ export function StageClient(cfg: StageConfig) {
       <div className="stage__controls">
         <button type="button" className="stage__btn" onClick={enableSound} disabled={soundOn}>
           {translate(lang, soundOn ? 'stage.sound_on' : 'stage.sound')}
+          {soundOn && boardReady < sound.boardTotal ? ` · ${boardReady}/${sound.boardTotal}` : ''}
         </button>
         <button type="button" className="stage__btn" onClick={fullscreen}>{translate(lang, 'stage.fullscreen')}</button>
         <button type="button" className="stage__btn" onClick={videos.refresh} title={translate(lang, 'stage.videos_reload')}>

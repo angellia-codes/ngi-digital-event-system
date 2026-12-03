@@ -1,8 +1,13 @@
 import { CUE_FILES, type CueName } from './stage-cues';
+import { SOUND_CUES, soundCue, soundFile, type SoundCueKey } from './sound-board';
 
 /** Loudness of each cue relative to the others (the files are already level-matched; the vendor sets the PA fader). */
 const CUE_GAIN: Record<CueName, number> = { roll: 0.9, title: 0.8, reveal: 1, 'reveal-big': 1, void: 0.9 };
 const STOP_FADE_S = 0.15;
+const BOARD_STOP_FADE_S = 1.0; // Stop / Stop all from the admin sound board
+const BED_CROSSFADE_S = 1.5; // starting one background bed fades the other out
+const RESTART_FADE_S = 0.08; // the same cue tapped again restarts it
+const LATE_LOAD_MS = 3_000; // a cue whose file arrives later than this after the tap is dropped
 
 /**
  * Stage sound cues played from MP3 files with Web Audio. Browsers only allow audio after a tap or key press, so
@@ -65,7 +70,79 @@ export function createSound() {
     try { src.stop(t + STOP_FADE_S + 0.02); } catch { /* already stopped */ }
   }
 
+  // Sound board (admin console): one playing instance per cue; background beds loop until stopped.
+  const boardBuffers = new Map<SoundCueKey, AudioBuffer>();
+  const boardLoads = new Map<SoundCueKey, Promise<void>>();
+  const boardPlaying = new Map<SoundCueKey, { src: AudioBufferSourceNode; gain: GainNode }>();
+
+  function loadBoard(key: SoundCueKey): Promise<void> {
+    const pending = boardLoads.get(key);
+    if (pending) return pending;
+    const p = (async () => {
+      if (!ctx) return;
+      try {
+        const res = await fetch(soundFile(key), { cache: 'force-cache' });
+        if (res.ok) boardBuffers.set(key, await ctx.decodeAudioData(await res.arrayBuffer()));
+      } catch {
+        /* that button stays silent; the next tap tries again */
+      }
+      if (!boardBuffers.has(key)) boardLoads.delete(key);
+    })();
+    boardLoads.set(key, p);
+    return p;
+  }
+
+  function fadeOut(key: SoundCueKey, seconds: number) {
+    const node = boardPlaying.get(key);
+    if (!ctx || !node) return;
+    boardPlaying.delete(key);
+    const t = ctx.currentTime;
+    node.gain.gain.cancelScheduledValues(t);
+    node.gain.gain.setValueAtTime(node.gain.gain.value, t);
+    node.gain.gain.linearRampToValueAtTime(0, t + seconds);
+    try { node.src.stop(t + seconds + 0.02); } catch { /* already stopped */ }
+  }
+
+  function startBoard(key: SoundCueKey) {
+    const buf = boardBuffers.get(key);
+    const cue = soundCue(key);
+    if (!ctx || !buf || !cue) return;
+    fadeOut(key, RESTART_FADE_S);
+    if (cue.loop) for (const other of SOUND_CUES) if (other.loop && other.key !== key) fadeOut(other.key, BED_CROSSFADE_S);
+    const src = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    src.buffer = buf;
+    src.loop = cue.loop;
+    if (cue.loop) {
+      gain.gain.setValueAtTime(0, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(1, ctx.currentTime + BED_CROSSFADE_S);
+    }
+    src.connect(gain).connect(ctx.destination);
+    src.start();
+    const node = { src, gain };
+    boardPlaying.set(key, node);
+    src.onended = () => { if (boardPlaying.get(key) === node) boardPlaying.delete(key); };
+  }
+
   return {
+    /** Downloads and decodes every sound-board file in the background (about 7 MB). */
+    preloadBoard: () => Promise.all(SOUND_CUES.map((c) => loadBoard(c.key))).then(() => boardBuffers.size),
+    boardReady: () => boardBuffers.size,
+    boardTotal: SOUND_CUES.length,
+    async playBoard(key: SoundCueKey) {
+      if (!ctx) return;
+      if (!boardBuffers.has(key)) {
+        const asked = Date.now();
+        await loadBoard(key);
+        if (Date.now() - asked > LATE_LOAD_MS) return;
+      }
+      startBoard(key);
+    },
+    stopBoard: (key: SoundCueKey) => fadeOut(key, BOARD_STOP_FADE_S),
+    stopAllBoard() {
+      for (const key of [...boardPlaying.keys()]) fadeOut(key, BOARD_STOP_FADE_S);
+      stopRoll();
+    },
     isOn: () => ctx !== null,
     /** How many cue files are ready, for the button label. */
     ready: () => buffers.size,

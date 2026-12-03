@@ -4,7 +4,7 @@ Times are relative to doors opening (T). Fill in the real times once the venue a
 
 | When | Who | Do |
 | :---- | :---- | :---- |
-| T minus 3 h | Technical contact, HR | Arrive. Projector laptop on its own connection. Open the display link; F for full screen, S for sound. Follow `stage-setup.md` |
+| T minus 3 h | Technical contact, HR | Arrive. Projector laptop on its own connection. Open the display link; F for full screen, S for sound (wait for the sound button to stop counting). Sound operator opens Admin → Sound on their own device and checks Sound ON. Follow `stage-setup.md` |
 | T minus 2.5 h | Desk leads | Set up desks and booths. Each phone: `/station`, PIN, choose its desk name. The MC phone shows a green stage dot |
 | T minus 2 h | HR | **Test scans**: scan two HR passes at check-in and at the merchandise booth; run one test draw with a placeholder prize and confirm it on the stage. Everything works? Go on |
 | T minus 1 h | HR | Remove any placeholder prizes. Check Admin, Prizes against the final list. Admin, Settings: **Reset rehearsal data** (type RESET). The dashboard must show zeros |
