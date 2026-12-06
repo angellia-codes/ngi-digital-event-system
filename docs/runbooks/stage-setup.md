@@ -73,7 +73,7 @@ and the DJ.
 
 ## Stage videos (background loops)
 
-Eight silent loops can play on the stage display: Welcome, Synthwave Sunset, Retro TV, Neon City, Sunset, Candid Cam, and the two BOD speech backgrounds (Elle Georgiou, Made Bagia Arsana). They are controlled from **Admin → Stage videos** only.
+Nine silent loops can play on the stage display: Welcome, Synthwave Sunset, Retro TV, Neon City, Sunset, Candid Cam, the two BOD speech backgrounds (Elle Georgiou, Made Bagia Arsana), and Neon Dancer (dance / party segment). They are controlled from **Admin → Stage videos** only.
 
 **Once, before Rehearsal 1:** upload the nine MP4s in the Supabase dashboard → Storage → bucket `stage-videos`, with exactly these names:
 
