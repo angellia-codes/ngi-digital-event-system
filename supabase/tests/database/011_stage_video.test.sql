@@ -1,6 +1,6 @@
 -- pgTAP: stage videos (set_stage_video). Run with `supabase test db`.
 begin;
-select plan(26);
+select plan(28);
 
 insert into public.events (id, name, event_date, mode, doors_at)
 values ('00000000-0000-0000-0000-0000000000ee', 'T', '2026-12-08', 'rehearsal', now() + interval '30 days');
@@ -32,6 +32,10 @@ select is(public.set_stage_video('00000000-0000-0000-0000-0000000000ee', 'bod_el
 select is((select payload ->> 'video' from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ee'), 'bod_elle', 'bod_elle on screen');
 select is(public.set_stage_video('00000000-0000-0000-0000-0000000000ee', 'bod_made', 'admin') ->> 'status', 'OK', 'play bod_made');
 select is((select payload ->> 'video' from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ee'), 'bod_made', 'bod_made on screen');
+
+-- the Neon Dancer loop added on 6 Dec (dance / party segment)
+select is(public.set_stage_video('00000000-0000-0000-0000-0000000000ee', 'neon_dancer', 'admin') ->> 'status', 'OK', 'play neon_dancer');
+select is((select payload ->> 'video' from public.stage_state where event_id = '00000000-0000-0000-0000-0000000000ee'), 'neon_dancer', 'neon_dancer on screen');
 
 -- stop
 select is(public.set_stage_video('00000000-0000-0000-0000-0000000000ee', null, 'admin') ->> 'status', 'OK', 'stop');

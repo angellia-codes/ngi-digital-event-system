@@ -22,7 +22,7 @@ The awards run on the stage laptop, from the **Awards** tab on the MC phone (or 
 
 **Never open Admin → Awards on the stage laptop or on any screen that feeds the LED or a projector — it shows all winner images.**
 
-**Before the segment (technical contact):** on the stage laptop, move the mouse and check the counter bottom-left says **Awards 15/15** (next to **Videos 8/8 ready**). The opener file is on the LED vendor's flashdisk. The Canva deck "Nourish Awards 2026" (or its PowerPoint export) is open on a spare laptop as the backup. A live door-prize draw blocks the award buttons, so finish any draw first.
+**Before the segment (technical contact):** on the stage laptop, move the mouse and check the counter bottom-left says **Awards 15/15** (next to **Videos 9/9 ready**). The opener file is on the LED vendor's flashdisk. The Canva deck "Nourish Awards 2026" (or its PowerPoint export) is open on a spare laptop as the backup. A live door-prize draw blocks the award buttons, so finish any draw first.
 
 1. DJ fades out. MC introduces the awards.
 2. MC (or admin) taps **MULAI AWARDS**. The stage laptop shows the NOURISH AWARDS 2026 title. Do this before the opener ends.
