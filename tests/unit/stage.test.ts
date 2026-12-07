@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
-  DEFAULT_OPTIONS, REVEAL_STEP_MS, ROLL_MS, acceptRow, bannerText, noteRolls, parseRow, revealDelays, slotViews,
+  DEFAULT_OPTIONS, REVEAL_STEP_MS, ROLL_MS, acceptRow, bannerText, isSpinning, noteRolls, parseRow, revealDelays, slotViews,
+  stoppedFromSpin,
   type StageRow, type StageSlot,
 } from '@/lib/stage';
 
@@ -79,6 +80,31 @@ describe('roll bookkeeping', () => {
   });
   it('marks a void slot', () => {
     expect(slotViews(row(1, [{ slot: 1, number: 5, state: 'void' }]), new Map(), 0)[0].kind).toBe('void');
+  });
+});
+
+describe('START ROLL / STOP', () => {
+  const spin = (rev: number, prizeId = 'p1'): StageRow => ({
+    rev, phase: 'intro', options: DEFAULT_OPTIONS,
+    payload: { round_id: null, batch: false, slots: [], prize: { ...prize, id: prizeId }, spinning: true, spin_slots: 1 },
+  });
+  it('recognises a spin, and only a spin', () => {
+    expect(isSpinning(spin(1))).toBe(true);
+    expect(isSpinning({ ...spin(1), payload: { prize, slots: [] } })).toBe(false); // SHOW PRIZE banner
+    expect(isSpinning(row(1, [rolling(1, 7)]))).toBe(false);
+    expect(isSpinning(null)).toBe(false);
+  });
+  it('lands at once when STOP draws the prize that was spinning', () => {
+    const starts = new Map<string, number>();
+    const drawn = row(2, [rolling(1, 42)]);
+    expect(stoppedFromSpin(spin(1), drawn)).toBe(true);
+    noteRolls(starts, drawn, 10_000, !stoppedFromSpin(spin(1), drawn));
+    expect(slotViews(drawn, starts, 10_001)[0]).toMatchObject({ number: 42, kind: 'landed' });
+  });
+  it('still rolls normally when there was no spin, or it was another prize', () => {
+    expect(stoppedFromSpin(null, row(2, [rolling(1, 42)]))).toBe(false);
+    expect(stoppedFromSpin(spin(1, 'other'), row(2, [rolling(1, 42)]))).toBe(false);
+    expect(stoppedFromSpin(row(1, []), row(2, [rolling(1, 42)]))).toBe(false);
   });
 });
 

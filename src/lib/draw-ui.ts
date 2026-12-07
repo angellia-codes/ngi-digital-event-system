@@ -13,7 +13,12 @@ export type Round = {
 export type Current = {
   round: Round | null;
   oldest_pending_at: string | null;
-  stage: { rev: number; phase: string; options: { safe_mode: boolean; reduce_effects: boolean; language: 'id' | 'en' } };
+  stage: {
+    rev: number; phase: string; options: { safe_mode: boolean; reduce_effects: boolean; language: 'id' | 'en' };
+    /** START ROLL is running on the projector (cosmetic; nobody is picked until STOP). Missing on an older database. */
+    spinning?: boolean;
+    spin_prize_id?: string | null;
+  };
   heartbeat_age: number | null;
 };
 

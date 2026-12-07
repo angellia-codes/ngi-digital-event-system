@@ -1,6 +1,6 @@
 # Stage display setup (projector laptop)
 
-> The screens show **English** by default (tap ID for Indonesian). This guide uses the Indonesian button names. English: KONFIRMASI = CONFIRM, TIDAK HADIR = NOT HERE, UNDI SEKARANG = DRAW NOW, TAMPILKAN HADIAH = SHOW PRIZE, LAYAR KOSONG = BLANK SCREEN, UNDIAN BERIKUTNYA = NEXT DRAW, TERCATAT = RECORDED, KONFIRMASI SEMUA = CONFIRM ALL, CARI = LOOK UP.
+> The screens show **English** by default (tap ID for Indonesian). This guide uses the Indonesian button names. English: KONFIRMASI = CONFIRM, TIDAK HADIR = NOT HERE, MULAI ACAK = START ROLL, STOP = STOP, BATALKAN ACAK = CANCEL ROLL, TAMPILKAN HADIAH = SHOW PRIZE, LAYAR KOSONG = BLANK SCREEN, UNDIAN BERIKUTNYA = NEXT DRAW, TERCATAT = RECORDED, KONFIRMASI SEMUA = CONFIRM ALL, CARI = LOOK UP.
 
 Used at Rehearsal 2 (at the venue) and on 8 December. About 15 minutes.
 
@@ -19,7 +19,7 @@ Used at Rehearsal 2 (at the venue) and on 8 December. About 15 minutes.
 4. **Sound.** The laptop's audio goes into the venue mixer (ask the sound vendor for a channel). Press **S** (or click "Aktifkan suara") once; you hear a short beep and the button turns to "Suara aktif" once the cue files are loaded. Browsers refuse audio until someone clicks, so this must be done on the day, and again after any reload. The stage then plays its own cues (table below). Set the laptop volume to 100% and let the vendor set the level on the mixer during the test draw.
 5. **Look.** If the projector is dim or washes out colours, tick **Projector-safe look** in Admin, Settings, Stage display (flat black, white names, no glows; the sound cues still play). Decide at Rehearsal 2, on the real projector, and leave it.
 6. **Connection check.** On the MC phone, open the draw screen. The dot at the top turns green ("LAYAR PANGGUNG TERHUBUNG") within about 15 seconds. Pink means no heartbeat for 15 seconds or more.
-7. **Test a draw** (rehearsal mode only, never after Go live): MC taps TAMPILKAN HADIAH, then UNDI SEKARANG, then KONFIRMASI. Check that the number is readable from the back row, the name appears only after KONFIRMASI, and nothing says "selamat" or "congratulations".
+7. **Test a draw** (rehearsal mode only, never after Go live): MC taps TAMPILKAN HADIAH, then MULAI ACAK (numbers spin on the screen; nobody is picked yet), then STOP (the winner is picked at that tap and the number lands), then KONFIRMASI. Check that the number is readable from the back row, the name appears only after KONFIRMASI, and nothing says "selamat" or "congratulations".
 
 ## Sound cues the stage plays by itself
 
@@ -27,7 +27,9 @@ These play automatically from the draw and the awards. Nobody plays them by hand
 
 | When | Sound |
 | :---- | :---- |
-| UNDI SEKARANG (numbers start rolling) | 5-second snare roll; the cymbal lands as the number stops |
+| MULAI ACAK (numbers spin) | Looping snare roll, as long as the spin runs |
+| STOP (number lands) | Roll stops, cymbal crash |
+| BATALKAN ACAK | Roll stops, silent |
 | A number lands with no roll (reduced effects) | Short TV-static flip |
 | KONFIRMASI (one winner or a whole batch) | Winner stinger + crowd cheer |
 | TIDAK HADIR | Old-TV power-off zap |

@@ -2,7 +2,8 @@ import { CUE_FILES, type CueName } from './stage-cues';
 import { SOUND_CUES, soundCue, soundFile, type SoundCueKey } from './sound-board';
 
 /** Loudness of each cue relative to the others (the files are already level-matched; the vendor sets the PA fader). */
-const CUE_GAIN: Record<CueName, number> = { roll: 0.9, title: 0.8, reveal: 1, 'reveal-big': 1, void: 0.9 };
+const CUE_GAIN: Record<CueName, number> = { roll: 0.9, title: 0.8, reveal: 1, 'reveal-big': 1, void: 0.9, spin: 0.9, land: 1 };
+const SPIN_FADE_IN_S = 0.4;
 const STOP_FADE_S = 0.15;
 const BOARD_STOP_FADE_S = 1.0; // Stop / Stop all from the admin sound board
 const BED_CROSSFADE_S = 1.5; // starting one background bed fades the other out
@@ -35,7 +36,7 @@ export function createSound() {
   }
 
   function fallback(cue: CueName) {
-    if (cue === 'roll') return; // a beep is worse than silence under a rolling number
+    if (cue === 'roll' || cue === 'spin') return; // a beep is worse than silence under a rolling number
     if (cue === 'reveal' || cue === 'reveal-big') {
       tone(523, 0, 0.12, 'square', 0.06);
       tone(659, 0.12, 0.12, 'square', 0.06);
@@ -163,14 +164,21 @@ export function createSound() {
       if (!ctx) return;
       const buf = buffers.get(cue);
       if (!buf) { fallback(cue); return; }
-      if (cue === 'roll') stopRoll(); // a redraw restarts the roll from the top
+      const looped = cue === 'roll' || cue === 'spin';
+      if (looped) stopRoll(); // a redraw restarts the roll from the top
       const src = ctx.createBufferSource();
       const gain = ctx.createGain();
       src.buffer = buf;
-      gain.gain.value = CUE_GAIN[cue];
+      if (cue === 'spin') {
+        src.loop = true; // until STOP (or anything else) ends the spin
+        gain.gain.setValueAtTime(0, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(CUE_GAIN.spin, ctx.currentTime + SPIN_FADE_IN_S);
+      } else {
+        gain.gain.value = CUE_GAIN[cue];
+      }
       src.connect(gain).connect(ctx.destination);
       src.start();
-      if (cue === 'roll') {
+      if (looped) {
         roll = { src, gain };
         src.onended = () => { if (roll?.src === src) roll = null; };
       }

@@ -2,18 +2,19 @@
 import { useEffect, useState } from 'react';
 import { padPrize } from '@/components/pass/PrizeNumber';
 import { translate, type StringKey } from '@/lib/i18n/strings';
-import { bannerText, type SlotView, type StageRow } from '@/lib/stage';
+import { bannerText, isSpinning, type SlotView, type StageRow } from '@/lib/stage';
 import { gridColumns } from '@/lib/stage-fit';
 
 const VOID_MS = 3_000; // the "not here" message is brief; then the prize banner returns
 
 /** A number that spins until its parent decides it has landed. Cosmetic only: the winner is already saved. */
-function Roll() {
-  const [n, setN] = useState(() => 1 + Math.floor(Math.random() * 999));
+function Roll({ max = 999 }: { max?: number }) {
+  const top = Math.max(1, Math.min(999, Math.floor(max)));
+  const [n, setN] = useState(() => 1 + Math.floor(Math.random() * top));
   useEffect(() => {
-    const id = setInterval(() => setN(1 + Math.floor(Math.random() * 999)), 70);
+    const id = setInterval(() => setN(1 + Math.floor(Math.random() * top)), 70);
     return () => clearInterval(id);
-  }, []);
+  }, [top]);
   return <>{padPrize(n)}</>;
 }
 
@@ -57,6 +58,32 @@ export function StageView({ row, views, delays }: { row: StageRow; views: SlotVi
         <p className="idle__text">{t('stage.idle')}</p>
       </>
     );
+  } else if (isSpinning(row)) {
+    // START ROLL: nobody is picked yet. The numbers spin until the MC taps STOP, then the draw lands them.
+    const n = Math.max(1, row.payload.spin_slots ?? 1);
+    const reduce = row.options.reduce_effects;
+    const max = Number(row.payload.spin_max) > 0 ? Number(row.payload.spin_max) : 999;
+    const spin = reduce ? '• • •' : <Roll max={max} />;
+    body = n > 1 ? (
+      <>
+        <span className="banner">{banner}</span>
+        <span className="label">{t('draw.spinning_label')}</span>
+        <div className="grid" style={{ gridTemplateColumns: `repeat(${gridColumns(n)}, 1fr)` }}>
+          {Array.from({ length: n }, (_, i) => (
+            <div key={i} className="tile tile--spin">
+              <div className="tile__front"><span className="tile__num">{spin}</span></div>
+            </div>
+          ))}
+        </div>
+      </>
+    ) : (
+      <>
+        <span className="banner">{banner}</span>
+        <span className="label">{t('draw.spinning_label')}</span>
+        <p className="num num--big num--spin">{spin}</p>
+      </>
+    );
+    progress = n > 1 ? t('draw.batch_count', { n }) : null;
   } else if (phase === 'intro' || (!batch && !single)) {
     body = <span className="banner banner--xl">{banner}</span>;
   } else if (phase === 'void') {
@@ -72,7 +99,7 @@ export function StageView({ row, views, delays }: { row: StageRow; views: SlotVi
         <span className="banner">{banner}</span>
         <div className="grid" style={{ gridTemplateColumns: `repeat(${gridColumns(views.length)}, 1fr)` }}>
           {views.map((v) => (
-            <div key={`${v.slot}:${v.number}`} className={`tile tile--${v.kind === 'rolling' ? 'landed' : v.kind}`}
+            <div key={`${v.slot}:${v.number}`} className={`tile tile--${v.kind === 'rolling' ? 'landed' : v.kind}${v.kind === 'landed' ? ' tile--pop' : ''}`}
               style={{ '--d': `${delays[v.slot] ?? 0}ms` } as React.CSSProperties}>
               <div className="tile__front">
                 <span className="tile__num">{v.kind === 'rolling' ? <Roll /> : padPrize(v.number)}</span>
@@ -96,7 +123,7 @@ export function StageView({ row, views, delays }: { row: StageRow; views: SlotVi
       <>
         <span className="banner">{banner}</span>
         <span className="label">{t('draw.landed_label')}</span>
-        <p className={`num ${revealed ? 'num--small' : 'num--big'}`}>
+        <p className={`num ${revealed ? 'num--small' : 'num--big'}${single.kind === 'landed' ? ' num--land' : ''}`}>
           {single.kind === 'rolling' ? <Roll /> : padPrize(single.number)}
         </p>
         {revealed ? (

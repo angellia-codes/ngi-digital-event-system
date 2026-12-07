@@ -1,6 +1,6 @@
 # Failure playbook (print two copies: HR and the technical contact)
 
-> The screens show **English** by default (tap ID for Indonesian). This guide uses the Indonesian button names. English: KONFIRMASI = CONFIRM, TIDAK HADIR = NOT HERE, UNDI SEKARANG = DRAW NOW, TAMPILKAN HADIAH = SHOW PRIZE, LAYAR KOSONG = BLANK SCREEN, UNDIAN BERIKUTNYA = NEXT DRAW, TERCATAT = RECORDED, KONFIRMASI SEMUA = CONFIRM ALL, CARI = LOOK UP.
+> The screens show **English** by default (tap ID for Indonesian). This guide uses the Indonesian button names. English: KONFIRMASI = CONFIRM, TIDAK HADIR = NOT HERE, MULAI ACAK = START ROLL, STOP = STOP, BATALKAN ACAK = CANCEL ROLL, TAMPILKAN HADIAH = SHOW PRIZE, LAYAR KOSONG = BLANK SCREEN, UNDIAN BERIKUTNYA = NEXT DRAW, TERCATAT = RECORDED, KONFIRMASI SEMUA = CONFIRM ALL, CARI = LOOK UP.
 
 Decide in 30 seconds, fix properly afterwards. Every action below is safe to repeat.
 
@@ -11,7 +11,7 @@ Decide in 30 seconds, fix properly afterwards. Every action below is safe to rep
 | 3 | **Projector shows nothing or freezes** | MC keeps going from the **phone**: it shows number, name and outlet. MC reads them aloud | Press F5 on the projector laptop. Still nothing: open the link on the spare device. The draw is unaffected |
 | 4 | **Projector shows the number but the name never appears** | Check the MC phone: did KONFIRMASI register ("TERCATAT")? If yes, press F5 on the projector | If the phone does not show TERCATAT, tap KONFIRMASI again (a repeat is harmless) |
 | 5 | **MC phone loses connection or dies** | Second staff member logs into `/station` with the draw PIN on another phone. The current draw appears within 2 seconds | Or use the **Prize Verification** phone: it shows the same draw with KONFIRMASI & SERAHKAN and TIDAK HADIR |
-| 6 | **Winner is not present** (60 seconds passed) | MC taps **TIDAK HADIR**. The stage says "TIDAK HADIR — UNDI ULANG". Tap UNDI SEKARANG again | The absent person stays eligible for other prizes |
+| 6 | **Winner is not present** (60 seconds passed) | MC taps **TIDAK HADIR**. The stage says "TIDAK HADIR — UNDI ULANG". Tap MULAI ACAK, then STOP again | The absent person stays eligible for other prizes |
 | 7 | **A winner was confirmed by mistake** (wrong person came up, or a tap was too early) | Tell HR. Admin console, **Draws**, **Void** on that draw, with a reason of 5 or more characters. The stage returns to idle | MC draws again for the freed slot. The reason is kept in the audit log |
 | 8 | **Merchandise was handed over by mistake** | Admin console, **Merchandise**, **Void** with a reason | The person can collect again |
 | 9 | **A device is locked out / forgot the PIN** | Admin console, Settings, Station PINs: set a new PIN for that role (or turn it off and on). Every device on that role is signed out | Give the new PIN to the desk lead in person, not in a group chat |

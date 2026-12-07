@@ -75,22 +75,53 @@ export function DrawOperator({ prizeFilter = null }: { prizeFilter?: string[] | 
 
   const refresh = useCallback(() => Promise.all([reload(), loadPrizes()]), [reload, loadPrizes]);
 
-  async function draw() {
-    if (!prizeId || busy) return;
+  // STOP: the winner is picked here, server-side, at the moment of the tap. The spin before it picked nobody.
+  async function stop() {
+    const id = current?.stage.spin_prize_id ?? prizeId;
+    if (!id || busy) return;
     setBusy(true);
     setNote('');
     // The same request id is reused until the server answers, so a retry or a double tap cannot draw twice.
-    const r = await api<{ short_by?: number; pending?: number }>('/api/station/draw', { prize_id: prizeId, request_id: ids.idFor(prizeId) });
-    if (r.status !== 'RETRYABLE_ERROR') ids.done(prizeId);
-    setBusy(false);
+    const r = await api<{ short_by?: number; pending?: number }>('/api/station/draw', { prize_id: id, request_id: ids.idFor(id) });
+    if (r.status !== 'RETRYABLE_ERROR') ids.done(id);
     if (r.status === 'DRAWN') {
       const short = r.data?.short_by ?? 0;
       if (short > 0) setNote(t('draw.short_by', { got: r.data?.pending ?? 0, short }));
     } else {
       const key = drawProblem(r.status);
       if (key) setNote(t(key));
+      // Nothing was drawn and nothing will be: stop the spin and put the prize banner back.
+      // A dropped connection keeps the spin, so the MC can simply tap STOP again.
+      if (r.status !== 'RETRYABLE_ERROR') {
+        await api('/api/station/draw/stage', { phase: 'intro', prize_id: id });
+      }
     }
+    setBusy(false);
     await refresh();
+  }
+
+  // START ROLL: random numbers spin on the projector until STOP. Nobody is picked yet.
+  async function startRoll() {
+    if (!prizeId || busy) return;
+    await setStage({ phase: 'spin', prize_id: prizeId });
+  }
+
+  async function cancelRoll() {
+    const id = current?.stage.spin_prize_id ?? prizeId;
+    if (!id) return;
+    await setStage({ phase: 'intro', prize_id: id });
+  }
+
+  async function setStage(body: { phase: 'idle' | 'intro' | 'spin'; prize_id?: string }) {
+    if (busy) return;
+    setBusy(true);
+    setNote('');
+    const r = await api<{ status: string }>('/api/station/draw/stage', body);
+    setBusy(false);
+    if (r.status === 'DRAW_IN_PROGRESS') setNote(t('draw.in_progress'));
+    else if (r.status === 'PRIZE_COMPLETE') setNote(t('draw.prize_complete'));
+    else if (!r.ok || r.status !== 'OK') setNote(t('draw.error'));
+    await reload();
   }
 
   async function resolve(body: Resolve) {
@@ -103,27 +134,8 @@ export function DrawOperator({ prizeFilter = null }: { prizeFilter?: string[] | 
     await refresh();
   }
 
-  async function showOnStage() {
-    if (!prizeId || busy) return;
-    setBusy(true);
-    setNote('');
-    const r = await api<{ status: string }>('/api/station/draw/stage', { phase: 'intro', prize_id: prizeId });
-    setBusy(false);
-    if (r.status === 'DRAW_IN_PROGRESS') setNote(t('draw.in_progress'));
-    else if (!r.ok) setNote(t('draw.error'));
-    await reload();
-  }
-
-  async function blankStage() {
-    if (busy) return;
-    setBusy(true);
-    setNote('');
-    const r = await api<{ status: string }>('/api/station/draw/stage', { phase: 'idle' });
-    setBusy(false);
-    if (r.status === 'DRAW_IN_PROGRESS') setNote(t('draw.in_progress'));
-    else if (!r.ok) setNote(t('draw.error'));
-    await reload();
-  }
+  const showOnStage = () => (prizeId ? setStage({ phase: 'intro', prize_id: prizeId }) : undefined);
+  const blankStage = () => setStage({ phase: 'idle' });
 
   function next() {
     if (round) setDismissed(roundKey(round));
@@ -136,6 +148,8 @@ export function DrawOperator({ prizeFilter = null }: { prizeFilter?: string[] | 
   const selected = prizes.find((p) => p.id === prizeId) ?? null;
   const batch = !!round?.prize.batch;
   const prizeLine = round ? prizeLabel(round.prize) : '';
+  const spinning = !!current?.stage.spinning && screen !== 'active';
+  const spinPrize = spinning ? prizes.find((p) => p.id === current?.stage.spin_prize_id) ?? selected : null;
 
   return (
     <div className="op">
@@ -178,7 +192,17 @@ export function DrawOperator({ prizeFilter = null }: { prizeFilter?: string[] | 
         </>
       )}
 
-      {screen === 'recorded' && round && (
+      {spinning && (
+        <div className="op__spin">
+          <h2>{spinPrize ? prizeLabel(spinPrize) : t('draw.title')}</h2>
+          <p className="op__note">{t('draw.spinning')}</p>
+          {note && <p role="alert" className="error">{note}</p>}
+          <button type="button" className="btn-stop" disabled={busy} onClick={stop}>{t('draw.stop')}</button>
+          <button type="button" className="btn--staff btn--staff-dark" disabled={busy} onClick={cancelRoll}>{t('draw.cancel_spin')}</button>
+        </div>
+      )}
+
+      {!spinning && screen === 'recorded' && round && (
         <div className="panel panel--green">
           <div className="panel__head"><span className="panel__title">{t('draw.recorded')}</span></div>
           {round.draws.filter((d) => d.status === 'confirmed').map((d) => (
@@ -194,7 +218,7 @@ export function DrawOperator({ prizeFilter = null }: { prizeFilter?: string[] | 
         </div>
       )}
 
-      {(screen === 'pick' || screen === 'redraw') && (
+      {!spinning && (screen === 'pick' || screen === 'redraw') && (
         <>
           {screen === 'redraw' && <p className="op__void">{t('draw.no_show')}</p>}
           {shown.length === 0 ? (
@@ -217,8 +241,10 @@ export function DrawOperator({ prizeFilter = null }: { prizeFilter?: string[] | 
               {note && <p role="alert" className="error">{note}</p>}
               <div className="op__row">
                 <button type="button" className="btn--staff btn--staff-dark" disabled={busy || !selected} onClick={showOnStage}>{t('draw.show_prize')}</button>
-                <button type="button" className="btn--staff" disabled={busy || !selected || selected.remaining === 0} onClick={draw}>
-                  {selected?.draw_as_batch ? t('draw.draw_batch', { n: selected.remaining }) : t('draw.draw')}
+                <button type="button" className="btn--staff" disabled={busy || !selected || selected.remaining === 0} onClick={startRoll}>
+                  {selected?.draw_as_batch && selected.remaining > 1
+                    ? t('draw.start_roll_batch', { n: selected.remaining })
+                    : t('draw.start_roll')}
                 </button>
               </div>
               <button type="button" className="btn--staff btn--staff-dark" disabled={busy} onClick={blankStage}>{t('draw.blank_stage')}</button>
