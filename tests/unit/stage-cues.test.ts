@@ -5,8 +5,29 @@ import { BIG_AWARD, CUE_FILES, cueSnap, cuesFor, type CueSnap } from '@/lib/stag
 import { DEFAULT_OPTIONS, slotViews, type StageRow } from '@/lib/stage';
 import { AWARDS } from '@/lib/stage-awards';
 
-const base: CueSnap = { phase: 'idle', rolling: 0, landed: 0, revealed: 0, award: null, awardRevealed: false };
+const base: CueSnap = { phase: 'idle', spinning: false, rolling: 0, landed: 0, revealed: 0, award: null, awardRevealed: false };
 const s = (over: Partial<CueSnap>): CueSnap => ({ ...base, ...over });
+
+describe('cuesFor — START ROLL / STOP', () => {
+  const spin = s({ phase: 'intro', spinning: true });
+  it('starts the looping roll when START ROLL begins, from the banner, idle or a finished draw', () => {
+    expect(cuesFor(s({ phase: 'intro' }), spin)).toEqual(['spin']);
+    expect(cuesFor(s({ phase: 'idle' }), spin)).toEqual(['spin']);
+    expect(cuesFor(s({ phase: 'revealed', revealed: 1 }), spin)).toEqual(['stop-roll', 'spin']);
+  });
+  it('stays quiet while the spin continues', () => {
+    expect(cuesFor(spin, spin)).toEqual([]);
+  });
+  it('stops the loop and crashes when STOP lands the numbers (single or batch)', () => {
+    expect(cuesFor(spin, s({ phase: 'rolling', landed: 1 }))).toEqual(['stop-roll', 'land']);
+    expect(cuesFor(spin, s({ phase: 'rolling', landed: 5 }))).toEqual(['stop-roll', 'land']);
+  });
+  it('only stops the loop when the spin is cancelled, cleared or replaced by a video', () => {
+    expect(cuesFor(spin, s({ phase: 'intro' }))).toEqual(['stop-roll']);
+    expect(cuesFor(spin, s({ phase: 'idle' }))).toEqual(['stop-roll']);
+    expect(cuesFor(spin, s({ phase: 'video' }))).toEqual(['stop-roll']);
+  });
+});
 
 describe('cuesFor — door prize draw', () => {
   it('is silent for the first state after a load, even mid-roll or on a revealed winner', () => {
@@ -81,7 +102,7 @@ describe('cueSnap', () => {
       ], award: 'mvp', revealed: true },
     };
     const snap = cueSnap(row, slotViews(row, new Map(), Date.now()));
-    expect(snap).toEqual({ phase: 'rolling', rolling: 0, landed: 1, revealed: 1, award: null, awardRevealed: false });
+    expect(snap).toEqual({ phase: 'rolling', spinning: false, rolling: 0, landed: 1, revealed: 1, award: null, awardRevealed: false });
     const aw: StageRow = { rev: 2, phase: 'award', options: DEFAULT_OPTIONS, payload: { award: 'mvp', revealed: true } };
     expect(cueSnap(aw, [])).toMatchObject({ award: 'mvp', awardRevealed: true });
   });

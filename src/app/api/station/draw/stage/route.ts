@@ -5,7 +5,7 @@ import { env } from '@/lib/env';
 import { actorId, stationPost } from '@/lib/routes';
 
 const schema = z
-  .object({ phase: z.enum(['idle', 'intro']), prize_id: z.string().uuid().optional() })
+  .object({ phase: z.enum(['idle', 'intro', 'spin']), prize_id: z.string().uuid().optional() })
   .refine((b) => b.phase === 'idle' || !!b.prize_id);
 
 export const POST = stationPost(['draw', 'mc'], schema, async ({ actor, body }) => {

@@ -24,6 +24,12 @@ export type StagePayload = {
   revealed?: boolean;
   image_key?: string;
   image?: string;
+  /** START ROLL (phase `intro`): random numbers spin until the MC taps STOP. Nobody has been picked yet. */
+  spinning?: boolean;
+  /** How many numbers spin: the free slots of a batch prize, 1 for a single prize. */
+  spin_slots?: number;
+  /** Highest Door Prize number handed out; the spinning digits stay within 1..spin_max. */
+  spin_max?: number | null;
 };
 export type StageOptions = { safe_mode: boolean; reduce_effects: boolean; language: Lang };
 export type StageRow = { rev: number; phase: StagePhase; payload: StagePayload; options: StageOptions };
@@ -70,6 +76,17 @@ export function noteRolls(starts: Map<string, number>, row: StageRow, now: numbe
     const k = slotKey(row.payload, s);
     if (!starts.has(k)) starts.set(k, live ? now : now - ROLL_MS);
   }
+}
+
+/** True when the stage is showing START ROLL (spinning numbers, no winner yet). */
+export const isSpinning = (row: StageRow | null | undefined): boolean => !!row && row.phase === 'intro' && row.payload.spinning === true;
+
+/**
+ * True when `next` is the draw that the MC's STOP produced out of a spin of the same prize. Its numbers have
+ * already spun for as long as the MC wanted, so they land at once instead of rolling another ROLL_MS.
+ */
+export function stoppedFromSpin(prev: StageRow | null, next: StageRow): boolean {
+  return isSpinning(prev) && next.phase === 'rolling' && !!next.payload.prize && prev?.payload.prize?.id === next.payload.prize.id;
 }
 
 /** What to draw for each slot at time `now`. A name is copied only for a revealed slot. */

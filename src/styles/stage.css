@@ -50,6 +50,12 @@ html:has(.stage), body:has(.stage) { overflow: hidden; background: #000; }
 .tile__where { font-family: var(--nf-font-label); font-weight: 600; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: var(--nf-gold); }
 .tile__void { font-family: var(--nf-font-heading); font-size: 26px; color: var(--nf-pink); text-transform: uppercase; }
 .tile--revealed { border-color: var(--nf-green); }
+/* START ROLL: pink frame while spinning; a number pops in when STOP lands it. */
+.num--spin { color: var(--nf-text); }
+.tile--spin { border-color: var(--nf-pink); }
+.tile--spin .tile__num { color: var(--nf-text); }
+.num--land { animation: nf-land .55s cubic-bezier(.2, 1.6, .4, 1) both; }
+.tile--pop .tile__num { animation: nf-land .55s cubic-bezier(.2, 1.6, .4, 1) both; }
 .tile--revealed .tile__front { animation: nf-out .25s ease-in both; animation-delay: var(--d, 0ms); }
 .tile--revealed .tile__back { animation: nf-in .4s ease-out both; animation-delay: var(--d, 0ms); }
 .tile--void { border-color: var(--nf-pink); }
@@ -66,7 +72,7 @@ html:has(.stage), body:has(.stage) { overflow: hidden; background: #000; }
 .stage--safe .live i, .stage--safe .eq i { animation: none; }
 
 /* Reduced effects: no roll (handled in code), no flashing or bouncing; fades only. */
-.stage--reduce .live i, .stage--reduce .eq i, .stage--reduce .waiting { animation: none; }
+.stage--reduce .live i, .stage--reduce .eq i, .stage--reduce .waiting, .stage--reduce .num--land, .stage--reduce .tile--pop .tile__num { animation: none; }
 .stage--reduce .banner, .stage--reduce .idle__tag { transform: none; }
 .stage--reduce .tile--revealed .tile__front { animation: none; opacity: 0; }
 .stage--reduce .tile--revealed .tile__back, .stage--reduce .reveal, .stage--reduce .void { animation: nf-fade .25s linear both; animation-delay: 0ms; }
@@ -95,5 +101,6 @@ html:has(.stage), body:has(.stage) { overflow: hidden; background: #000; }
 @keyframes nf-eq { 0%, 100% { height: 12px; } 50% { height: 60px; } }
 @keyframes nf-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes nf-out { to { opacity: 0; } }
+@keyframes nf-land { from { transform: scale(1.35); filter: brightness(2); } to { transform: none; filter: none; } }
 @keyframes nf-fade { from { opacity: 0; } to { opacity: 1; } }
 

@@ -44,3 +44,10 @@
 
 .op__script { padding: 10px 14px; border: 2px dashed var(--nf-gold); border-radius: 12px; color: var(--nf-text); font-size: 16px; line-height: 1.35; white-space: pre-wrap; }
 .op__script b { display: block; font-family: var(--nf-font-label); font-weight: 600; font-size: 12px; letter-spacing: .16em; color: var(--nf-gold); }
+
+/* START ROLL → STOP: one huge target, so the MC can hit it without looking down for long. */
+.op__spin { display: flex; flex-direction: column; gap: 16px; }
+.op__spin h2 { margin: 0; }
+.btn-stop { min-height: 140px; width: 100%; border: 0; border-radius: 18px; background: var(--nf-pink); color: #000; font-family: var(--nf-font-heading); font-size: 56px; letter-spacing: .1em; box-shadow: 0 0 0 4px var(--nf-gold) inset; }
+.btn-stop:active { transform: scale(.98); }
+.btn-stop:disabled { opacity: .5; }

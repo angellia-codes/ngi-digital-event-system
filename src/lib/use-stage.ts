@@ -2,7 +2,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './client';
-import { acceptRow, noteRolls, parseRow, revealDelays, type StageRow } from './stage';
+import { acceptRow, noteRolls, parseRow, revealDelays, stoppedFromSpin, type StageRow } from './stage';
 
 export type StageConfig = { url: string; anonKey: string; eventId: string };
 
@@ -30,7 +30,8 @@ export function useStage(cfg: StageConfig, soundOn = false) {
     const next = acceptRow(prev, incoming);
     if (next === prev) return;
     const live = sawFirst.current; // the very first row after a load counts as already landed / already revealed
-    noteRolls(starts.current, next, Date.now(), live);
+    // After STOP the numbers land straight away: the spin already was the roll.
+    noteRolls(starts.current, next, Date.now(), live && !stoppedFromSpin(prev, next));
     setDelays(live ? revealDelays(prev, next) : {});
     sawFirst.current = true;
     current.current = next;

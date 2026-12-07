@@ -1,4 +1,4 @@
-import type { SlotView, StagePhase, StageRow } from './stage';
+import { isSpinning, type SlotView, type StagePhase, type StageRow } from './stage';
 import { isAwardKey } from './stage-awards';
 
 /**
@@ -9,8 +9,10 @@ import { isAwardKey } from './stage-awards';
  * - `reveal`: winner stinger + cheer, for a confirmed door-prize winner or an award REVEAL.
  * - `reveal-big`: confetti + stinger + cheer, for the last award of the night (Best Employee of the Year).
  * - `void`: old-TV power-off zap when a winner is not here.
+ * - `spin`: seamless snare-roll loop (cut from `roll`, crescendo flattened) that runs for as long as START ROLL spins.
+ * - `land`: the cymbal crash from the end of `roll`, played when STOP lands the numbers.
  */
-export type CueName = 'roll' | 'title' | 'reveal' | 'reveal-big' | 'void';
+export type CueName = 'roll' | 'title' | 'reveal' | 'reveal-big' | 'void' | 'spin' | 'land';
 export type CueAction = CueName | 'stop-roll';
 
 export const CUE_FILES: Record<CueName, string> = {
@@ -19,6 +21,8 @@ export const CUE_FILES: Record<CueName, string> = {
   reveal: '/sounds/stage/reveal.mp3',
   'reveal-big': '/sounds/stage/reveal-big.mp3',
   void: '/sounds/stage/void.mp3',
+  spin: '/sounds/stage/draw-spin.wav', // WAV, not MP3: an MP3's encoder padding would click at every loop
+  land: '/sounds/stage/draw-land.mp3',
 };
 
 /** The award that gets confetti on its reveal: the last and biggest one. */
@@ -27,6 +31,8 @@ export const BIG_AWARD = 'beoty';
 /** What the cue logic needs to know about one stage state. */
 export type CueSnap = {
   phase: StagePhase;
+  /** START ROLL is spinning (no winner yet). */
+  spinning: boolean;
   rolling: number;
   landed: number;
   revealed: number;
@@ -38,6 +44,7 @@ export function cueSnap(row: StageRow, views: readonly SlotView[]): CueSnap {
   const count = (k: SlotView['kind']) => views.filter((v) => v.kind === k).length;
   return {
     phase: row.phase,
+    spinning: isSpinning(row),
     rolling: count('rolling'),
     landed: count('landed'),
     revealed: count('revealed'),
@@ -57,6 +64,15 @@ export function cuesFor(prev: CueSnap | null, next: CueSnap): CueAction[] {
   // The roll must not run on into another screen (a void, a cleared stage, a video, the awards).
   const inDraw = (p: StagePhase) => p === 'rolling' || p === 'revealed';
   if (inDraw(prev.phase) && !inDraw(next.phase)) out.push('stop-roll');
+
+  // START ROLL → STOP. The loop runs until the spin ends; the crash plays only if STOP landed numbers.
+  if (next.spinning && !prev.spinning) return [...out, 'spin'];
+  if (next.spinning) return out;
+  if (prev.spinning) {
+    out.push('stop-roll');
+    if (next.landed > 0 || next.rolling > 0) return [...out, 'land'];
+    return out;
+  }
 
   // Door prize draw.
   if (next.phase === 'void' && prev.phase !== 'void') return [...out, 'void'];
